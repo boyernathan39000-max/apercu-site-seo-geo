@@ -10,21 +10,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
-<body>
+<body data-modele="accueil">
 <div class="voile" aria-hidden="true"></div>
 
 <!-- MENU -->
 <header class="menu" data-bloc="menu">
   <a class="logo" href="index.html" aria-label="Patata, accueil"><span class="logo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>Patata</a>
   <nav aria-label="Navigation principale">
-    <a href="#services">Services <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></a>
-    <a href="#realisations">Résultats</a>
-    <a href="#avis">Avis</a>
-    <a href="#equipe">À propos <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></a>
+    <div class="deroulant"><a href="services.html">Services <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></a>
+      <div class="sous-menu">
+        <a href="service-site-internet.html"><strong>Site internet</strong><small>Création et refonte</small></a>
+        <a href="service-referencement-google-ia.html"><strong>Google et IA</strong><small>Référencement et citations</small></a>
+        <a href="service-google-ads.html"><strong>Google Ads</strong><small>Demandes rapides</small></a>
+        <a href="service-publicite-ia.html"><strong>Publicité IA</strong><small>Bientôt</small></a>
+      </div>
+    </div>
+    <a href="resultats.html">Résultats</a>
+    <a href="avis.html">Avis</a>
+    <div class="deroulant"><a href="a-propos.html">À propos <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></a>
+      <div class="sous-menu">
+        <a href="a-propos.html"><strong>Qui sommes-nous</strong><small>Les fondateurs</small></a>
+        <a href="methode.html"><strong>La méthode</strong><small>4 étapes</small></a>
+      </div>
+    </div>
   </nav>
-  <a class="bouton noir" href="#appel"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+  <a class="bouton noir" href="reserver.html"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></button>
 </header>
 
@@ -42,7 +54,7 @@
   <h1 class="titre-heros"><span data-mots>Devenez l'entreprise que Google</span><svg class="etincelle" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10C7.6 10.4 11.4 6.6 12 1Z"/></svg><br><span data-mots>et les IA</span> <span class="cadre-mot"><span class="poignee p1"></span><span class="poignee p2"></span><span class="poignee p3"></span><span class="poignee p4"></span>recommandent</span></h1>
   <p class="sous-heros" data-mots>Site, référencement Google, visibilité dans ChatGPT et publicités Google, conçus par une équipe qui démarre en quelques jours et reste à vos côtés quand vous grandissez.</p>
   <div class="boutons" data-apparait>
-    <a class="bouton noir" href="#appel"><span class="lettres">Réserver mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton noir" href="reserver.html"><span class="lettres">Réserver mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     <a class="bouton blanc" href="#methode"><span class="lettres">Voir la méthode</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
 </section>
@@ -69,7 +81,7 @@
     <p class="etiquette-logo"><span class="logo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>Patata <span class="degrade-o">site</span><span class="trait-fin">|</span><span class="degrade-b">visibilité</span></p>
     <h2><span class="degrade-o">Trouvé sur Google.</span><br><span class="degrade-b">Cité par les IA.</span></h2>
     <p class="chapeau" data-mots>Un seul diagnostic. Deux façons d'agir dessus.</p>
-    <a class="bouton noir" href="#appel"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton noir" href="reserver.html"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     <div class="avis-court">
       <p class="citation">« Le premier avis de nos clients prendra cette place. »</p>
       <div class="auteur"><div class="case avatar" aria-label="Photo à venir"></div><div><strong>Client à venir</strong><small>Secteur · Ville</small></div><span class="trait-fin">|</span><span class="pastille-venir">Avis à venir</span></div>
@@ -78,17 +90,17 @@
   <div class="col-panneaux">
     <div class="panneau orange" data-apparait>
       <span class="onglet"><span class="logo-icone petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>site</span>
-      <a class="carte-service c-haute" href="#appel">
+      <a class="carte-service c-haute" href="service-site-internet.html">
         <div class="case" aria-label="Aperçu à venir"></div>
         <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>Site internet <span class="mini-fleche">↗</span></h3>
         <p>Un site rapide qui transforme vos visiteurs en demandes. <b>Créé ou refait en un mois.</b></p>
       </a>
-      <a class="carte-service c-haute2" href="#appel">
+      <a class="carte-service c-haute2" href="service-referencement-google-ia.html">
         <div class="case" aria-label="Aperçu à venir"></div>
         <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>Google <span class="mini-fleche">↗</span></h3>
         <p>Vos pages remontent sur les recherches de vos clients. <b>Votre nom passe devant celui de vos concurrents.</b></p>
       </a>
-      <a class="carte-service c-large" href="#appel">
+      <a class="carte-service c-large" href="service-referencement-google-ia.html">
         <div class="case" aria-label="Aperçu à venir"></div>
         <div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>IA <span class="mini-fleche">↗</span></h3>
         <p>Être cité quand vos clients demandent conseil à ChatGPT, Perplexity ou Gemini.</p></div>
@@ -96,12 +108,12 @@
     </div>
     <div class="panneau bleu" data-apparait>
       <span class="onglet"><span class="logo-icone petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>publicité</span>
-      <a class="carte-service c-haute3" href="#appel">
+      <a class="carte-service c-haute3" href="service-google-ads.html">
         <div class="case" aria-label="Aperçu à venir"></div>
         <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>Google Ads <span class="mini-fleche">↗</span></h3>
         <p>Des demandes dès les premières semaines : <b>publicités suivies, budget maîtrisé.</b></p>
       </a>
-      <a class="carte-service c-haute3 degrade" href="#appel">
+      <a class="carte-service c-haute3 degrade" href="service-publicite-ia.html">
         <div class="case" aria-label="Aperçu à venir"></div>
         <h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>Publicité IA <span class="mini-fleche">↗</span></h3>
         <p>Vos annonces dans les assistants IA, <b>bientôt disponible.</b> Vous serez prêt le premier.</p>
@@ -116,7 +128,7 @@
     <span class="logo-icone moyen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>
     <h2 data-mots>La méthode Patata.</h2>
     <p class="chapeau" data-mots>Avant d'agir, nous comprenons ce qui compte vraiment pour vous.</p>
-    <a class="bouton noir" href="#appel"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton noir" href="reserver.html"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
   <div class="grille-etapes">
     <article class="etape e1" data-apparait>
@@ -162,7 +174,7 @@
     <p class="signe-par">Résultats suivis par <span class="logo-icone petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>Patata</p>
     <h2 data-mots>Nos premiers cas clients</h2>
     <p class="chapeau" data-mots>Chaque résultat sera publié ici, avec l'accord écrit du client.</p>
-    <a class="bouton blanc" href="#appel"><span class="lettres">Devenir le premier</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton blanc" href="resultats.html"><span class="lettres">Voir les résultats</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
   <div class="grille-projets">
     <article class="projet c-orange" data-apparait><div class="case" aria-label="Capture à venir"><span class="pastille">Site et référencement</span></div><p class="type">Secteur · Ville</p><h3>Cas client à venir <span>| Chiffre clé</span></h3><span class="bouton blanc petit"><span class="lettres">Bientôt</span><svg class="fleche bas" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span></article>
@@ -179,7 +191,7 @@
   <div class="tete-centree">
     <h2><span data-mots>Dans les coulisses de</span> <span class="logo-icone moyen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>Patata</h2>
     <p class="chapeau" data-mots>Nous construisons ce que nous utiliserions nous-mêmes.</p>
-    <a class="bouton blanc" href="#equipe"><span class="lettres">À propos de Patata</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton blanc" href="a-propos.html"><span class="lettres">À propos de Patata</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
   <div class="mosaique">
     <p class="note n1">Les fondateurs<svg viewBox="0 0 40 26" aria-hidden="true"><path d="M4 4c8 14 20 18 32 16M30 14l6 6-8 2"/></svg></p>
@@ -233,8 +245,8 @@
     <div class="fondu" aria-hidden="true"></div>
   </div>
   <div class="boutons">
-    <a class="bouton noir" href="#appel"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-    <a class="bouton blanc" href="#faq"><span class="lettres">Vos questions</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton noir" href="reserver.html"><span class="lettres">Réserver un appel</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    <a class="bouton blanc" href="avis.html"><span class="lettres">Voir tous les avis</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
   <p class="engagements">Diagnostic offert · 30 minutes · Sans engagement</p>
 </section>
@@ -271,7 +283,7 @@
       <span class="logo-icone moyen clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>
       <h2><span class="leger" data-mots>Vous savez comment nous travaillons.</span><br><span data-mots>Parlons de votre visibilité.</span></h2>
       <p data-mots>Le diagnostic est offert. Vous repartez avec un plan, même si nous ne travaillons pas ensemble.</p>
-      <a class="bouton orange" href="mailto:contact@exemple.fr"><span class="lettres">Réserver mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      <a class="bouton orange" href="reserver.html"><span class="lettres">Réserver mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </div>
   </div>
 </section>
@@ -295,13 +307,13 @@
       <div><span class="heure" data-heure="Europe/Zurich">--:--</span><strong>Suisse</strong><small>Rendez-vous en visio</small></div>
     </div>
     <ul class="legal">
-      <li><a href="../mentions-legales.html">Mentions légales</a></li>
-      <li><a href="../confidentialite.html">Confidentialité</a></li>
+      <li><a href="mentions-legales.html">Mentions légales</a></li>
+      <li><a href="confidentialite.html">Confidentialité</a></li>
     </ul>
   </div>
   <p class="geant" aria-hidden="true">Patata<svg class="signe" viewBox="0 0 24 24"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></p>
 </footer>
 
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>

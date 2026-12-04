@@ -43,3 +43,47 @@ const burger = document.querySelector('.burger');
 const nav = document.querySelector('.menu nav');
 burger?.addEventListener('click', () => burger.setAttribute('aria-expanded', nav.classList.toggle('ouvert')));
 nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('ouvert')));
+
+// Avant / après : la poignée suit le curseur ou le doigt.
+document.querySelectorAll('.avant-apres').forEach(aa => {
+  const curseur = aa.querySelector('input');
+  curseur.addEventListener('input', () => aa.style.setProperty('--pos', curseur.value + '%'));
+});
+
+// Formulaire en trois étapes (démonstration : il n'envoie rien).
+document.querySelectorAll('[data-etapes]').forEach(form => {
+  const etapes = [...form.querySelectorAll('fieldset')];
+  const suivant = form.querySelector('[data-suivant]');
+  const compteur = form.querySelector('.etape-compteur span');
+  let n = 0;
+  suivant.addEventListener('click', () => {
+    const champs = [...etapes[n].querySelectorAll('[required]')];
+    const vide = champs.find(c => !c.value.trim());
+    if (vide) { vide.focus(); return; }
+    if (n === etapes.length - 1) {
+      etapes[n].classList.remove('active'); suivant.hidden = true;
+      form.querySelector('.mention-demo').hidden = true; form.querySelector('.merci').hidden = false;
+      return;
+    }
+    etapes[n].classList.remove('active'); n++; etapes[n].classList.add('active');
+    compteur.textContent = n + 1;
+    if (n === etapes.length - 1) suivant.querySelector('.lettres').textContent = 'Envoyer';
+  });
+});
+
+// Filtres des résultats : secteur, solution, recherche libre.
+document.querySelectorAll('[data-filtres]').forEach(form => {
+  const cartes = [...document.querySelectorAll('.projet[data-secteur]')];
+  const aucun = document.querySelector('.aucun');
+  const filtre = () => {
+    const { secteur, solution, q } = Object.fromEntries(new FormData(form));
+    let visibles = 0;
+    cartes.forEach(c => {
+      const ok = (!secteur || c.dataset.secteur === secteur) && (!solution || c.dataset.solution === solution) && (!q || c.textContent.toLowerCase().includes(q.toLowerCase()));
+      c.hidden = !ok; if (ok) visibles++;
+    });
+    aucun.hidden = visibles > 0;
+  };
+  form.addEventListener('input', filtre);
+  form.addEventListener('submit', e => e.preventDefault());
+});
