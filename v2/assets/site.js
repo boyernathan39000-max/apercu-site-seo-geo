@@ -87,3 +87,23 @@ document.querySelectorAll('[data-filtres]').forEach(form => {
   form.addEventListener('input', filtre);
   form.addEventListener('submit', e => e.preventDefault());
 });
+
+// Logos des IA à droite de « Google » : chacun glisse vers la gauche en s'effaçant, le suivant arrive.
+document.querySelectorAll('[data-logos-ia]').forEach(bloc => {
+  const logos = [...bloc.querySelectorAll('svg')];
+  let n = 0;
+  logos[0].classList.add('actif'); bloc.classList.add('anime');
+  setInterval(() => {
+    const sortant = logos[n]; n = (n + 1) % logos.length;
+    sortant.classList.replace('actif', 'sort');
+    logos[n].classList.remove('sort'); logos[n].classList.add('actif');
+    setTimeout(() => sortant.classList.remove('sort'), 750);
+  }, 2200);
+});
+
+// Boutons : chaque lettre dans sa boîte pour le roulement au survol.
+document.querySelectorAll('.bouton .lettres').forEach(l => {
+  const texte = l.textContent;
+  l.setAttribute('aria-label', texte);
+  l.innerHTML = [...texte].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
+});

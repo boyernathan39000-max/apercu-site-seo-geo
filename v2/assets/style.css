@@ -616,3 +616,60 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 .probleme .tete-centree h2 { display: block; }
 .agenda-grille { grid-template-columns: repeat(7, 44px); justify-content: space-between; align-content: center; gap: 14px; }
 @media (max-width: 760px) { .agenda-grille { grid-template-columns: repeat(7, 1fr); gap: 6px; } }
+
+/* ===== RETOUCHES DE L'ACCUEIL (05/12/2026) ===== */
+/* Héros : texte à gauche, vidéo à droite, dégradé qui monte vers les bandes puis redescend */
+.heros:not(.heros-page)::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(202, 210, 240, 0) 0%, rgba(202, 210, 240, .18) 35%, rgba(202, 210, 240, .55) 66%, rgba(202, 210, 240, .55) 84%, rgba(202, 210, 240, 0) 100%); }
+.heros-grille { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 560px); justify-content: space-between; align-items: center; gap: 40px; max-width: 1265px; margin: 0 auto; padding: 0 50px 40px; text-align: left; }
+.heros-grille .badges { justify-content: flex-start; }
+.heros-grille .titre-heros { font-size: 56px; }
+.heros-grille .sous-heros { margin-left: 0; max-width: 540px; }
+.heros-grille .boutons { justify-content: flex-start; }
+.case-video { padding: 4px; border-radius: 22px; background: var(--blanc); box-shadow: rgba(0, 6, 51, .25) 0 20px 50px -10px; }
+.case-video .case { height: 420px; border-radius: 18px; display: grid; place-items: center; }
+
+/* Logos des IA qui se relaient à droite de « Google » */
+.logos-ia { position: relative; display: inline-block; width: 92px; height: 50px; margin: 0 0 -6px 6px; vertical-align: baseline; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--nuit) 45%); mask-image: linear-gradient(90deg, transparent 0%, var(--nuit) 45%); }
+.logos-ia svg { position: absolute; top: 0; right: 0; width: 50px; height: 50px; opacity: 0; transform: translateX(40%); transition: transform .7s var(--ressort), opacity .5s; }
+.logos-ia svg.actif { opacity: 1; transform: none; }
+.logos-ia svg.sort { opacity: 0; transform: translateX(-100%); }
+.logos-ia svg:first-child { opacity: 1; transform: none; }
+.logos-ia.anime svg:first-child:not(.actif) { opacity: 0; }
+
+/* Boutons : les lettres roulent vers le haut, le bouton grossit */
+.lettres { display: flex; overflow: hidden; height: 1.2em; line-height: 1.2em; text-shadow: 0 1.2em 0 currentColor; }
+.lettres span { display: block; white-space: pre; transition: transform .45s var(--ressort); transition-delay: calc(var(--i, 0) * 12ms); }
+.bouton:hover { transform: scale(1.05); }
+.bouton:hover .lettres span { transform: translateY(-1.2em); }
+
+/* Cases du héros : devant le bandeau défilant */
+.logos .masque { position: relative; z-index: 1; }
+.maquettes { z-index: 2; margin-top: -26px; height: 191px; padding-top: 0; }
+
+/* Services : le fond prend toute la largeur */
+.services { max-width: none; padding-inline: max(50px, calc((100% - 1165px) / 2)); }
+
+@media (max-width: 1240px) {
+  .heros-grille { grid-template-columns: 1fr; padding-inline: 24px; }
+  .case-video .case { height: 360px; }
+  .services { padding-inline: 24px; }
+}
+@media (max-width: 760px) {
+  .heros-grille { padding-inline: 16px; gap: 30px; }
+  .heros-grille .titre-heros { font-size: 40px; }
+  .heros-grille .boutons { flex-direction: column; align-items: flex-start; }
+  .logos-ia { width: 60px; height: 34px; margin-bottom: -4px; }
+  .logos-ia svg { width: 34px; height: 34px; }
+  .case-video .case { height: 220px; }
+  .maquettes { height: 266px; }
+  .services { padding-inline: 16px; }
+}
+/* Ajustements après relecture */
+.heros:not(.heros-page)::before { -webkit-mask-image: linear-gradient(180deg, var(--nuit) 55%, transparent 100%); mask-image: linear-gradient(180deg, var(--nuit) 55%, transparent 100%); }
+.heros-grille { grid-template-columns: minmax(0, 660px) minmax(0, 500px); }
+.heros-grille .titre-heros { font-size: 52px; }
+.logos-ia { width: 62px; height: 46px; margin-left: 0; }
+.logos-ia svg { width: 46px; height: 46px; }
+.maquettes { margin-top: -12px; height: 177px; }
+@media (max-width: 1240px) { .heros-grille { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .heros-grille .titre-heros { font-size: 38px; } .logos-ia { width: 46px; height: 34px; } .logos-ia svg { width: 34px; height: 34px; } .maquettes { height: 252px; } }
