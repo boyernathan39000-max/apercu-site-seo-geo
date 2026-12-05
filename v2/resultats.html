@@ -36,18 +36,20 @@
 </header>
 
 <main>
-<section class="heros-sombre" data-bloc="heros">
-  <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="8,100 18,100 38,0 28,0"/><polygon class="b2" points="22,100 28,100 48,0 42,0"/></svg>
-  <div class="fond-defile" aria-hidden="true"><div class="defile droite"><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div></div></div>
-  <div class="tete-centree claire">
-    <p class="signe-par">Résultats suivis par <span class="logo-icone petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</p>
-    <h1 class="titre-sombre" data-mots>Nos résultats clients</h1>
-    <p class="chapeau" data-mots>Des résultats suivis mois après mois, captures à l'appui.</p>
-    <a class="bouton blanc" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+<section class="heros heros-page" data-bloc="heros">
+  <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="56,100 66,100 86,0 76,0"/><polygon class="b2" points="70,100 76,100 96,0 90,0"/></svg>
+  <div class="badges" data-apparait>
+    <div class="case badge-carre" aria-label="Badge à venir"></div><span class="trait">|</span><div class="case badge-large" aria-label="Badge à venir"></div><span class="trait">|</span><div class="case badge-carre" aria-label="Badge à venir"></div>
   </div>
+  <p class="fil" data-apparait><a href="index.html"><span class="logo-icone petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</a><span>›</span>Résultats</p>
+  <h1 class="titre-heros titre-page">Nos <span class="orange">résultats</span> clients</h1>
+  <p class="sous-heros" data-mots>Des résultats suivis mois après mois, captures à l'appui.</p>
+  <div class="boutons" data-apparait><a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="bouton blanc" href="#projets"><span class="lettres">Voir les résultats</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
 </section>
 
-<section class="liste-projets" data-bloc="projets">
+<section class="liste-projets sombre-projets" id="projets" data-bloc="projets">
+  <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="8,100 18,100 38,0 28,0"/><polygon class="b2" points="22,100 28,100 48,0 42,0"/></svg>
+  <div class="tete-centree claire"><h2 data-mots>Tous les résultats</h2><p class="chapeau" data-mots>Filtrez par secteur ou par solution.</p></div>
   <form class="filtres" data-filtres role="search">
     <label><span>Secteur</span><select name="secteur"><option value="">Tous les secteurs</option><option>Bâtiment</option><option>Services</option><option>Commerce</option></select></label>
     <label><span>Solution</span><select name="solution"><option value="">Toutes les solutions</option><option>Site internet</option><option>Référencement Google</option><option>Site et référencement</option></select></label>
@@ -64,6 +66,16 @@
     <article class="projet c-orange" data-demo data-secteur="Services" data-solution="Référencement Google" data-apparait><div class="case capture tableau"><img src="assets/resultats/clics-95.jpg" alt="Courbe Search Console : 172 clics contre 88" loading="lazy"><span class="pastille">Référencement Google</span></div><p class="type">Search Console · 6 mois</p><h3>Référencement Google</h3><p class="chiffre">+95 %<small>de clics : 172 contre 88</small></p></article>
   </div>
   <p class="aucun" hidden>Aucun cas pour ce filtre pour l'instant.</p>
+</section>
+
+<section class="principes derriere-resultats" data-bloc="methode-resultats">
+  <div class="tete-centree"><span class="logo-icone moyen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span><h2 data-mots>Derrière chaque résultat, la même méthode.</h2><p class="chapeau" data-mots>Ces courbes ne doivent rien au hasard. Voici ce qui les a fait monter.</p></div>
+  <div class="grille-principes">
+    <article class="principe p1" data-apparait><div class="case" aria-label="Illustration à venir"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Un diagnostic de départ</h3><p>Nous mesurons où vous en êtes sur Google et dans les IA avant de toucher à quoi que ce soit.</p></article>
+    <article class="principe p2" data-apparait><div class="case" aria-label="Illustration à venir"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>Un ordre précis</h3><p>Le site d'abord, puis le référencement naturel, puis la publicité. Chaque étape prépare la suivante.</p></article>
+    <article class="principe p3" data-apparait><div class="case sombre" aria-label="Illustration à venir"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Un point chaque mois</h3><p>Un rapport lisible, les chiffres de Search Console et une décision commune sur la suite.</p></article>
+  </div>
+  <div class="centre"><a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="bouton blanc" href="methode.html"><span class="lettres">Voir la méthode</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
 </section>
 
 <section class="appel" id="appel" data-bloc="appel">
