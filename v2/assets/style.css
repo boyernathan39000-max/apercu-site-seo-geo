@@ -750,3 +750,15 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
   .m-dash { left: 2%; top: 60px; width: 74%; height: auto; aspect-ratio: 3 / 2; }
   .m-site { left: 42%; top: 22px; width: 64%; height: auto; aspect-ratio: 11 / 7; }
 }
+
+/* Dashboard à ses proportions d'origine (capture Search Console telle quelle, 1569 × 515) ;
+   la section suivante remonte et recouvre le bas des deux cases */
+.maquettes { height: 350px; }
+.m-dash { left: calc(50% - 625px); top: 70px; width: 900px; height: auto; aspect-ratio: 1569 / 515; }
+.m-site { left: calc(50% + 160px); top: 30px; width: 620px; height: 388px; }
+.capture-maquette.m-dash > img { object-fit: cover; object-position: left top; padding: 0; }
+@media (max-width: 760px) {
+  .maquettes { height: 220px; }
+  .m-dash { left: 2%; top: 92px; width: 96%; }
+  .m-site { left: 34%; top: 14px; width: 72%; height: auto; aspect-ratio: 8 / 5; }
+}
