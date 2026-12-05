@@ -719,3 +719,8 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 .projet .chiffre { position: absolute; left: 21px; bottom: 18px; font-size: 30px; font-weight: 600; letter-spacing: -.05em; line-height: 1; color: var(--orange); }
 .projet .chiffre small { display: inline-block; margin-left: 10px; font-size: 15px; font-weight: 500; letter-spacing: -.02em; color: var(--texte-doux); }
 @media (max-width: 760px) { .projet .chiffre { font-size: 24px; } .projet .chiffre small { display: block; margin: 6px 0 0; } .projet .case { height: 240px; } }
+
+/* Offre : la colonne qui défile prend la hauteur de la carte, quel que soit le nombre de lignes */
+.offre-defile { height: auto; min-height: 640px; }
+.offre-defile .defile-v { position: absolute; inset: 0 0 auto 0; }
+@media (max-width: 1240px) { .offre-defile { min-height: 340px; } }
