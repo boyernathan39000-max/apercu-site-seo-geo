@@ -740,3 +740,13 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 /* Dashboards Search Console recomposés au format 3:2 : ils remplissent toute la case */
 .capture-maquette.tableau > img, .projet .case.tableau > img[src*="/clics-"] { object-fit: cover; object-position: center top; padding: 0; }
 @media (max-width: 760px) { .capture-maquette.tableau > img { object-position: left top; } }
+
+/* Deux cases sous la bande : le dashboard à gauche, devant, mord un peu sur le site à droite */
+.maquettes { height: 525px; }
+.m-dash { left: calc(50% - 635px); top: 46px; width: 700px; height: 467px; transform: rotate(-2deg); z-index: 3; box-shadow: rgba(0, 6, 51, .55) 0 22px 44px -6px; }
+.m-site { left: calc(50% - 25px); top: 36px; width: 660px; height: 420px; transform: rotate(3deg); z-index: 1; }
+@media (max-width: 760px) {
+  .maquettes { height: 300px; }
+  .m-dash { left: 2%; top: 60px; width: 74%; height: auto; aspect-ratio: 3 / 2; }
+  .m-site { left: 42%; top: 22px; width: 64%; height: auto; aspect-ratio: 11 / 7; }
+}
