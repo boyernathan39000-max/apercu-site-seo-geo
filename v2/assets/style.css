@@ -783,3 +783,8 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 @media (min-width: 1001px) { .menu nav { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; } .menu > .bouton { margin-left: auto; } }
 @media (min-width: 761px) and (max-width: 1000px) { .menu { gap: 18px; } .menu nav { gap: 14px; } .menu nav a { font-size: 12.5px; } }
 
+
+/* Photos de Nathan (gauche) et Tom (droite) dans les cadres d'À propos (06/12/2026) */
+.cadre-photo.avec-photo { overflow: hidden; background: linear-gradient(160deg, var(--blanc), var(--bleu-moyen)); }
+.cadre-photo.avec-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+@media (max-width: 760px) { .cadre-photo.avec-photo { height: auto; aspect-ratio: 717 / 900; align-self: flex-start; } .cadre-photo.c2.avec-photo { aspect-ratio: 756 / 900; } .cadres-photos:has(.avec-photo) { height: auto; padding-bottom: 20px; } }
