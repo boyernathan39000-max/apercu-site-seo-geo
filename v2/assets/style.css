@@ -736,3 +736,7 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 /* Cases sous le bandeau : plus hautes, pour que les graphiques des dashboards se voient (la section suivante descend d'autant) */
 .maquettes { height: 400px; }
 @media (max-width: 760px) { .maquettes { height: 300px; } }
+
+/* Dashboards Search Console recomposés au format 3:2 : ils remplissent toute la case */
+.capture-maquette.tableau > img, .projet .case.tableau > img[src*="/clics-"] { object-fit: cover; object-position: center top; padding: 0; }
+@media (max-width: 760px) { .capture-maquette.tableau > img { object-position: left top; } }
