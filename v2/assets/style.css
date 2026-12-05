@@ -762,3 +762,19 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
   .m-dash { left: 2%; top: 92px; width: 96%; }
   .m-site { left: 34%; top: 14px; width: 72%; height: auto; aspect-ratio: 8 / 5; }
 }
+
+/* Formulaire de réservation (questions d'Offbound) : chaque question dit pourquoi on la pose */
+.etapes-form .pourquoi, .etapes-form label small, .etapes-form .choix-titre small { display: block; font-size: 12px; font-weight: 400; color: var(--texte-doux); }
+.etapes-form .pourquoi { margin-top: -8px; }
+.etapes-form .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.etapes-form textarea { padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(0, 6, 51, .15); background: var(--clair); font: inherit; font-size: 15px; color: var(--nuit); resize: none; }
+.etapes-form textarea:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.etapes-form .choix-titre { font-size: 14px; font-weight: 500; }
+.etapes-form .choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: -6px; }
+.etapes-form .choix label, .etapes-form .case-cocher { flex-direction: row; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(0, 6, 51, .15); background: var(--clair); font-size: 14px; cursor: pointer; }
+.etapes-form .choix input, .etapes-form .case-cocher input { height: auto; accent-color: var(--orange); }
+.etapes-form .choix label:has(input:checked) { border-color: var(--orange); background: var(--orange-pale); }
+.etapes-form .hors-cible { font-size: 15px; }
+.etapes-form fieldset { min-width: 0; }
+.etapes-form input:not([type="radio"]):not([type="checkbox"]), .etapes-form textarea { width: 100%; min-width: 0; }
+.etapes-form [hidden] { display: none !important; }

@@ -58,11 +58,14 @@ document.querySelectorAll('[data-etapes]').forEach(form => {
   let n = 0;
   suivant.addEventListener('click', () => {
     const champs = [...etapes[n].querySelectorAll('[required]')];
-    const vide = champs.find(c => !c.value.trim());
+    const vide = champs.find(c => !c.checkValidity() || (c.type !== 'radio' && c.type !== 'checkbox' && !c.value.trim()));
     if (vide) { vide.focus(); return; }
     if (n === etapes.length - 1) {
       etapes[n].classList.remove('active'); suivant.hidden = true;
-      form.querySelector('.mention-demo').hidden = true; form.querySelector('.merci').hidden = false;
+      // Filtre d'Offbound : chiffre d'affaires trop bas, refus d'investir ou refus de l'audit, pas d'appel.
+      const r = Object.fromEntries(new FormData(form));
+      const hors = r.ca === 'moins-1-5' || r.investir === 'non' || r.audit === 'non';
+      form.querySelector('.mention-demo').hidden = true; form.querySelector(hors ? '.hors-cible' : '.merci').hidden = false;
       return;
     }
     etapes[n].classList.remove('active'); n++; etapes[n].classList.add('active');
