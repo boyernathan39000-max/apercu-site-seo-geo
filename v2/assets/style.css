@@ -778,3 +778,7 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 .etapes-form fieldset { min-width: 0; }
 .etapes-form input:not([type="radio"]):not([type="checkbox"]), .etapes-form textarea { width: 100%; min-width: 0; }
 .etapes-form [hidden] { display: none !important; }
+
+/* Menu : liens centrés dans la bande (demande du 06/12/2026) */
+@media (min-width: 1001px) { .menu nav { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; } .menu > .bouton { margin-left: auto; } }
+@media (min-width: 761px) and (max-width: 1000px) { .menu { gap: 18px; } .menu nav { gap: 14px; } .menu nav a { font-size: 12.5px; } }
