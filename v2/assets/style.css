@@ -706,3 +706,6 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 @media (max-width: 760px) { .heros-grille { padding-inline: 0; } }
 @media (max-width: 1240px) { .heros-grille { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .titre-heros > span:first-child { white-space: normal; } }
+.heros-grille .titre-heros { font-size: 50px; }
+@media (max-width: 760px) { .heros-grille .titre-heros { font-size: 34px; } }
+@media (max-width: 760px) { .heros-grille .titre-heros { font-size: 31px; } .titre-heros > span:first-child { white-space: nowrap; } }
