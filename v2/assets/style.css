@@ -732,3 +732,7 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 .capture-maquette.tableau > img { object-fit: contain; object-position: center top; padding: 12px; }
 @media (max-width: 760px) { .capture-maquette.tableau > img { object-fit: cover; object-position: left top; padding: 0; } }
 .maquettes .m-centre { z-index: 3; }
+
+/* Cases sous le bandeau : plus hautes, pour que les graphiques des dashboards se voient (la section suivante descend d'autant) */
+.maquettes { height: 400px; }
+@media (max-width: 760px) { .maquettes { height: 300px; } }
