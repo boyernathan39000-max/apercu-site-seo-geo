@@ -814,3 +814,209 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 .mosaique .note svg.fleche-note { width: 44px; height: 40px; margin-left: 30px; }
 .mosaique .note.n2 svg.fleche-note { margin-left: auto; margin-right: 30px; }
 .mosaique .note.n1 { top: -70px; } .mosaique .note.n2 { top: -70px; }
+
+/* ===== Série du 06/12/2026 ===== */
+/* Menu : « Services » se survole sans se cliquer */
+.menu nav .lien-menu { display: flex; align-items: center; gap: 5px; font-size: 14px; text-transform: uppercase; letter-spacing: .02em; opacity: .85; cursor: default; transition: opacity .2s; }
+.deroulant:hover > .lien-menu, .deroulant:focus-within > .lien-menu { opacity: 1; color: var(--orange); }
+.deroulant > .lien-menu .chevron { transition: transform .3s var(--ressort); }
+.deroulant:hover > .lien-menu .chevron, .deroulant:focus-within > .lien-menu .chevron { transform: rotate(180deg); }
+
+/* Espacement type entre deux sections : 100 px partout (50 + 50) */
+main > :where(section:not(.heros, .logos, .realisations, .sombre-projets, .equipe-sombre, .legal-page)) { padding-top: 50px !important; padding-bottom: 50px !important; }
+.realisations, .sombre-projets, .equipe-sombre { margin-top: 50px !important; margin-bottom: 50px !important; }
+main > .haut-accueil + section, main > .heros + section:not(.logos), main > .logos + section { padding-top: 100px !important; }
+main > section.appel { padding-bottom: 125px !important; }
+main > section.probleme.remonte, main > section.deux-leviers.remonte { padding-top: 40px !important; }
+.strategie, .deux-leviers, .suivi-mensuel, .fonctionnement, .budget, .feuille-route, .etapes-route, .deroule { padding-inline: 50px; }
+
+/* Accueil : section vidéo de notre stratégie */
+.strategie { background: linear-gradient(180deg, var(--blanc) 0%, var(--orange-pale) 40%, var(--blanc) 100%); }
+.strategie .chapeau { max-width: 760px; }
+.strategie .boutons { display: flex; justify-content: center; gap: 10px; margin-top: 30px; }
+
+/* Case d'appel : logo complet, bulles d'avis, sans défilement */
+.carte-appel { height: auto; min-height: 560px; padding: 50px 0; }
+.carte-appel::after { content: none; }
+.contenu-appel { max-width: 640px; }
+.logo-complet { display: flex; align-items: center; gap: 10px; font-size: 30px !important; font-weight: 700; letter-spacing: -.06em; opacity: 1 !important; }
+.boutons-appel { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.pastilles-appel { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: none !important; margin-top: 6px; }
+.pastilles-appel span { padding: 6px 12px; border-radius: 30px; background: rgba(251, 249, 244, .1); box-shadow: inset 0 0 0 1px rgba(251, 249, 244, .18); font-size: 13px; }
+.bulle-avis { position: absolute; z-index: 2; width: 245px; padding: 16px; border-radius: 18px; background: var(--blanc); color: var(--nuit); text-align: left; box-shadow: rgba(0, 6, 51, .35) 0 18px 40px -8px; }
+.bulle-avis p { font-size: 14px; line-height: 1.35; }
+.bulle-avis .auteur { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.bulle-avis .avatar { width: 36px; height: 36px; }
+.bulle-avis strong { display: block; font-size: 14px; }
+.bulle-avis small { font-size: 12px; color: var(--texte-doux); }
+.b-gauche { left: 40px; top: 70px; transform: rotate(-4deg); }
+.b-droite { right: 40px; bottom: 70px; transform: rotate(3deg); }
+.bulle-avis::after { content: ""; position: absolute; bottom: -8px; left: 30px; width: 16px; height: 16px; background: var(--blanc); transform: rotate(45deg); }
+.b-droite::after { left: auto; right: 30px; }
+@media (max-width: 1240px) {
+  .carte-appel { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .bulle-avis { position: relative; inset: auto; order: 2; transform: none; }
+  .b-gauche, .b-droite { left: auto; right: auto; top: auto; bottom: auto; }
+}
+
+/* Haut des pages de service : le fond du héros continue derrière le bandeau et les cases */
+.haut-page > .heros { background: none; overflow: visible; }
+.haut-page > .heros::before { content: none; }
+.haut-page > .logos { padding-bottom: 0; }
+.trois-sites { position: relative; height: 300px; margin-top: 30px; overflow: hidden; transform-origin: 50% 100%; }
+.capture-site { position: absolute; width: 540px; aspect-ratio: 16 / 10; border-radius: 14px; box-shadow: rgba(0, 6, 51, .3) 0 17px 37px -4px; }
+.capture-site::after, .aa-images .case::after, .capture-v::after, .photo-membre.avec-photo::after { content: none; }
+.capture-site img, .capture-v img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.ts-gauche { left: calc(50% - 640px); top: 70px; transform: rotate(-4deg); }
+.ts-centre { left: calc(50% - 310px); top: 20px; width: 620px; z-index: 2; box-shadow: rgba(0, 6, 51, .5) 0 17px 37px -4px; }
+.ts-droite { left: calc(50% + 100px); top: 70px; transform: rotate(4deg); z-index: 1; }
+
+/* Avant / après avec les vraies captures */
+.aa-images { height: auto; aspect-ratio: 1200 / 628; }
+.aa-images .case img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.etiquette-aa { z-index: 2; }
+
+/* SEO et GEO : deux leviers */
+.grille-leviers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: min(1080px, 100%); margin: 50px auto 0; }
+.levier { padding: 32px; border-radius: 24px; background: var(--blanc); box-shadow: rgba(0, 6, 51, .12) 0 10px 40px; }
+.levier h3 { margin-top: 14px; font-size: 32px; letter-spacing: -.06em; }
+.levier > p:not(.levier-tag) { margin-top: 8px; font-size: 16px; line-height: 1.4; color: var(--texte-doux); }
+.levier .liste-cochee { grid-template-columns: 1fr; margin-top: 20px; font-size: 15px; }
+.levier-tag { display: inline-block; padding: 5px 12px; border-radius: 30px; background: var(--orange-pale); color: var(--orange); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.sombre-levier { background: radial-gradient(70% 70% at 80% 0%, rgba(255, 73, 32, .45), var(--nuit) 70%); color: var(--blanc); }
+.sombre-levier > p:not(.levier-tag) { color: rgba(251, 249, 244, .75); }
+.sombre-levier .levier-tag { background: rgba(255, 73, 32, .2); }
+
+/* SEO et GEO : suivi mensuel, colonne de courbes qui défile */
+.suivi-mensuel { background: radial-gradient(70% 60% at 30% 50%, var(--orange-pale), var(--blanc)); }
+.suivi-grille { display: grid; grid-template-columns: 520px 1fr; gap: 40px; width: min(1180px, 100%); margin: 0 auto; align-items: stretch; }
+.carte-suivi { display: flex; flex-direction: column; gap: 12px; padding: 30px; border-radius: 26px; background: linear-gradient(180deg, rgba(255, 73, 32, .16), var(--blanc) 70%); box-shadow: rgba(0, 6, 51, .12) 0 10px 40px; }
+.carte-suivi h3 { font-size: 34px; letter-spacing: -.06em; }
+.suivi-sous { font-size: 16px; color: var(--texte-doux); margin-bottom: 6px; }
+.carte-suivi .bouton { align-self: flex-start; margin-top: 8px; }
+.capture-v { height: 300px; background: var(--blanc) !important; }
+
+/* Google Ads : comment ça marche */
+.flux { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: min(1180px, 100%); margin: 50px auto 0; list-style: none; counter-reset: flux; position: relative; }
+.flux::before { content: ""; position: absolute; top: 46px; left: 12%; right: 12%; border-top: 2px dashed rgba(255, 73, 32, .45); }
+.flux-etape { position: relative; padding: 26px; border-radius: 22px; background: var(--blanc); box-shadow: rgba(0, 6, 51, .1) 0 10px 34px; }
+.flux-num { position: absolute; top: 18px; right: 20px; font-size: 54px; font-weight: 600; line-height: 1; letter-spacing: -.08em; color: rgba(255, 73, 32, .2); }
+.flux-etape .ic { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--orange); stroke: var(--blanc) !important; }
+.flux-etape h3 { margin-top: 18px; font-size: 22px; letter-spacing: -.05em; }
+.flux-etape p { margin-top: 8px; font-size: 15px; line-height: 1.4; color: var(--texte-doux); }
+.budget .tete-centree .chapeau { max-width: 720px; }
+
+/* Méthode : feuille de route */
+.frise { width: min(1180px, 100%); margin: 50px auto 0; padding: 26px 28px 18px; border-radius: 26px; background: var(--blanc); box-shadow: rgba(0, 6, 51, .12) 0 14px 50px; overflow-x: auto; }
+.frise > * { min-width: 860px; }
+.frise-tete, .frise-ligne { display: grid; grid-template-columns: 210px 1fr; align-items: center; }
+.frise-tete { grid-template-columns: 210px repeat(var(--colonnes), 1fr); padding-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--texte-doux); text-transform: uppercase; letter-spacing: .03em; }
+.frise-tete span { text-align: center; }
+.frise-ligne { border-top: 1px solid rgba(0, 6, 51, .07); }
+.frise-ligne strong { font-size: 15px; letter-spacing: -.03em; }
+.frise-piste { display: grid; grid-template-columns: repeat(var(--colonnes), 1fr); align-items: center; height: 58px; background-image: linear-gradient(90deg, rgba(0, 6, 51, .06) 1px, transparent 1px); background-size: calc(100% / var(--colonnes)) 100%; }
+.barre { height: 34px; margin: 0 6px; padding: 0 14px; border-radius: 17px; display: flex; align-items: center; font-size: 13px; font-weight: 500; color: var(--blanc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transform-origin: 0 50%; transform: scaleX(.05); transition: transform 1.1s var(--ressort) .3s; }
+.frise.vu .barre { transform: none; }
+.frise-ligne:nth-child(3) .barre { transition-delay: .45s; } .frise-ligne:nth-child(4) .barre { transition-delay: .6s; } .frise-ligne:nth-child(5) .barre { transition-delay: .75s; } .frise-ligne:nth-child(6) .barre { transition-delay: .9s; }
+.barre-diag { background: var(--orange); }
+.barre-1 { background: var(--nuit); }
+.barre-2 { background: linear-gradient(90deg, var(--bleu-vif), var(--bleu)); }
+.barre-3 { background: linear-gradient(90deg, var(--orange), rgba(255, 73, 32, .7)); }
+.barre-4 { background: repeating-linear-gradient(-45deg, var(--bleu-moyen) 0 8px, var(--clair) 8px 16px); color: var(--nuit); }
+.point-mois { justify-self: center; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px var(--orange-pale); }
+.route { position: relative; width: min(1000px, 100%); margin: 50px auto 0; list-style: none; display: flex; flex-direction: column; gap: 24px; }
+.route::before { content: ""; position: absolute; top: 10px; bottom: 10px; left: 150px; border-left: 2px dashed rgba(255, 73, 32, .45); }
+.jalon { position: relative; display: grid; grid-template-columns: 130px 1fr; gap: 50px; align-items: start; }
+.jalon::before { content: ""; position: absolute; left: 143px; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 6px var(--orange-pale); }
+.jalon-quand { justify-self: end; margin-top: 18px; padding: 6px 12px; border-radius: 30px; background: var(--nuit); color: var(--blanc); font-size: 13px; font-weight: 600; text-align: right; }
+.jalon-carte { padding: 26px 28px; border-radius: 22px; background: var(--blanc); box-shadow: rgba(0, 6, 51, .1) 0 10px 36px; transition: transform .4s var(--ressort), box-shadow .4s; }
+.jalon-carte:hover { transform: translateY(-3px); box-shadow: rgba(255, 73, 32, .22) 8px 14px 46px; }
+.jalon-carte h3 { font-size: 28px; letter-spacing: -.06em; }
+.jalon-court { margin-top: 4px; font-size: 17px; color: var(--orange); font-weight: 500; }
+.jalon-corps { display: grid; grid-template-columns: 1fr 290px; gap: 30px; margin-top: 16px; }
+.jalon-corps p { font-size: 15px; line-height: 1.45; color: var(--texte-doux); }
+.jalon-corps p + p { margin-top: 8px; }
+.jalon-corps .ed-titre { font-weight: 600; color: var(--nuit); margin-bottom: 4px; }
+.jalon-corps .liste-cochee { grid-template-columns: 1fr; font-size: 14px; }
+
+/* À propos : l'équipe en fond foncé, cases blanches */
+.equipe-sombre { position: relative; overflow: hidden; margin-inline: 7px; padding: 75px 50px 90px; border-radius: 45px; background: radial-gradient(46% 43% at 50% 20%, rgba(255, 73, 32, .5) 0%, var(--nuit) 100%); box-shadow: rgba(0, 6, 51, .52) 0 1px 38px; color: var(--blanc); }
+.equipe-sombre > *:not(.bandes) { position: relative; z-index: 1; }
+.equipe-sombre .bandes .b1 { fill: rgba(0, 38, 176, .3); } .equipe-sombre .bandes .b2 { fill: rgba(0, 38, 176, .16); }
+.equipe-sombre .etiquette-logo { justify-content: center; }
+.grille-equipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: min(1180px, 100%); margin: 50px auto 0; }
+.membre { padding: 12px 12px 22px; border-radius: 22px; background: var(--blanc); color: var(--nuit); box-shadow: rgba(0, 6, 51, .4) 0 18px 40px -10px; transition: transform .4s var(--ressort); }
+.membre:hover { transform: translateY(-4px); }
+.photo-membre { height: 280px; border-radius: 14px; }
+.photo-membre.avec-photo { background: linear-gradient(180deg, var(--bleu-moyen), var(--clair)); }
+.photo-membre img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; }
+.membre h3 { margin: 16px 6px 0; font-size: 24px; letter-spacing: -.05em; }
+.membre p { margin: 2px 6px 0; font-size: 15px; color: var(--texte-doux); }
+.membre.a-venir h3 { color: var(--texte-doux); font-weight: 500; }
+
+/* Diagnostic : calendrier */
+.calendrier-cadre { display: grid; grid-template-columns: 340px 1fr; width: min(1000px, 100%); margin: 46px auto 0; border-radius: 26px; background: var(--blanc); box-shadow: rgba(0, 6, 51, .16) 0 20px 60px -10px; text-align: left; overflow: hidden; }
+.cal-infos { padding: 30px; border-right: 1px solid rgba(0, 6, 51, .08); background: linear-gradient(180deg, var(--orange-pale), var(--blanc) 60%); }
+.cal-infos h2 { font-size: 30px; }
+.cal-ligne { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 15px; color: var(--texte-doux); }
+.ic-petit { width: 18px; height: 18px; fill: none; stroke: var(--orange); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cal-infos .liste-cochee { grid-template-columns: 1fr; margin-top: 22px; }
+.cal-choix { padding: 30px; min-height: 470px; display: flex; flex-direction: column; }
+.cal-mois { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.cal-mois strong { font-size: 20px; letter-spacing: -.04em; text-transform: capitalize; }
+.cal-nav { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(0, 6, 51, .12); background: var(--blanc); font: inherit; font-size: 20px; cursor: pointer; color: var(--nuit); }
+.cal-nav:disabled { opacity: .3; cursor: default; }
+.cal-semaine, .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.cal-semaine span { font-size: 12px; color: var(--texte-doux); padding-bottom: 6px; }
+.cal-grille button { aspect-ratio: 1; max-height: 52px; border: 0; border-radius: 50%; background: none; font: inherit; font-size: 15px; color: rgba(0, 6, 51, .3); }
+.cal-grille button.dispo { background: var(--orange-pale); color: var(--orange); font-weight: 600; cursor: pointer; transition: transform .2s; }
+.cal-grille button.dispo:hover { transform: scale(1.08); }
+.cal-grille button.choisi { background: var(--orange); color: var(--blanc); }
+.cal-titre { font-size: 18px; font-weight: 600; letter-spacing: -.03em; margin-bottom: 14px; }
+.creneaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.creneaux button { height: 48px; border-radius: 12px; border: 1px solid rgba(255, 73, 32, .4); background: var(--blanc); font: inherit; font-size: 15px; font-weight: 600; color: var(--orange); cursor: pointer; transition: background .2s; }
+.creneaux button:hover { background: var(--orange-pale); }
+.cal-creneaux { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(0, 6, 51, .08); }
+.cal-form { display: flex; flex-direction: column; gap: 12px; }
+.cal-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.cal-form input { width: 100%; min-width: 0; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(0, 6, 51, .15); background: var(--clair); font: inherit; font-size: 15px; color: var(--nuit); }
+.cal-form input:focus { outline: 2px solid var(--orange); outline-offset: 1px; }
+.cal-form .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cal-form .bouton { justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
+.cal-retour { align-self: center; border: 0; background: none; font: inherit; font-size: 14px; color: var(--texte-doux); text-decoration: underline; cursor: pointer; }
+.cal-form .merci { font-size: 15px; color: var(--nuit); }
+.cal-choix [hidden] { display: none !important; }
+.mention-demo { margin-top: auto; padding-top: 16px; font-size: 12px; color: var(--texte-doux); text-align: center; }
+
+/* Écrans moyens et téléphone */
+@media (max-width: 1240px) {
+  .suivi-grille { grid-template-columns: 1fr; }
+  .flux, .grille-equipe { grid-template-columns: 1fr 1fr; }
+  .flux::before { display: none; }
+  .ts-gauche { left: calc(50% - 560px); } .ts-droite { left: calc(50% + 20px); }
+}
+@media (max-width: 760px) {
+  .strategie, .deux-leviers, .suivi-mensuel, .fonctionnement, .budget, .feuille-route, .etapes-route, .deroule { padding-inline: 16px; }
+  .grille-leviers, .flux, .jalon-corps, .calendrier-cadre { grid-template-columns: 1fr; }
+  .grille-equipe { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photo-membre { height: 180px; }
+  .membre h3 { font-size: 19px; }
+  .trois-sites { height: 200px; }
+  .capture-site { width: 300px; }
+  .ts-gauche { left: calc(50% - 250px); top: 50px; } .ts-centre { width: 320px; left: calc(50% - 160px); top: 14px; } .ts-droite { left: calc(50% - 40px); top: 50px; }
+  .equipe-sombre { margin-inline: 0; padding: 60px 16px; border-radius: 28px; }
+  .route::before { left: 7px; }
+  .jalon { grid-template-columns: 1fr; gap: 10px; padding-left: 30px; }
+  .jalon::before { left: 0; top: 8px; }
+  .jalon-quand { justify-self: start; margin-top: 0; }
+  .levier, .jalon-carte { padding: 22px; }
+  .cal-infos { border-right: 0; border-bottom: 1px solid rgba(0, 6, 51, .08); }
+  .cal-infos, .cal-choix { padding: 20px; }
+  .cal-choix { min-height: 420px; }
+  .cal-form .deux { grid-template-columns: 1fr; }
+  .bulle-avis { width: calc(100% - 40px); }
+  .strategie .boutons { flex-direction: column; align-items: center; }
+}
+.deux-leviers .tete-centree h2, .fonctionnement .tete-centree h2, .strategie .tete-centree h2 { display: block; }
+.photo-avatar { object-fit: cover; object-position: 50% 0; background: var(--bleu-moyen); }
+@media (max-width: 760px) { .heros-diag .titre-page { font-size: 38px; } }

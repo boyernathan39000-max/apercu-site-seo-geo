@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body data-modele="erp">
 <div class="voile" aria-hidden="true"></div>
@@ -19,12 +19,12 @@
   <a class="logo" href="index.html" aria-label="AffluxLabs, accueil"><span class="logo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</a>
   <nav aria-label="Navigation principale">
     <a href="index.html">Accueil</a>
-    <div class="deroulant"><a href="services.html">Services <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></a>
+    <div class="deroulant"><span class="lien-menu" tabindex="0">Services <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></span>
       <div class="sous-menu">
         <a href="service-site-internet.html"><strong>Site internet</strong><small>Création et refonte</small></a>
-        <a href="service-referencement-google-ia.html"><strong>Google et IA</strong><small>Référencement et citations</small></a>
+        <a href="service-referencement-google-ia.html"><strong>SEO et GEO</strong><small>Google et réponses des IA</small></a>
         <a href="service-google-ads.html"><strong>Google Ads</strong><small>Demandes rapides</small></a>
-        <a href="service-publicite-ia.html"><strong>Publicité IA</strong><small>Bientôt</small></a>
+        <a href="service-publicite-ia.html"><strong>IA Ads</strong><small>Bientôt</small></a>
       </div>
     </div>
     <a href="methode.html">Méthode</a>
@@ -36,8 +36,9 @@
 </header>
 
 <main>
-<section class="heros heros-page" data-bloc="heros">
+<div class="haut-accueil haut-page">
   <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="56,100 66,100 86,0 76,0"/><polygon class="b2" points="70,100 76,100 96,0 90,0"/></svg>
+<section class="heros heros-page" data-bloc="heros">
   <div class="badges" data-apparait>
     <div class="case badge-carre" aria-label="Badge à venir"></div><span class="trait">|</span><div class="case badge-large" aria-label="Badge à venir"></div><span class="trait">|</span><div class="case badge-carre" aria-label="Badge à venir"></div>
   </div>
@@ -55,24 +56,22 @@
       <li aria-hidden="true">Google</li><li aria-hidden="true">ChatGPT</li><li aria-hidden="true">Perplexity</li><li aria-hidden="true">Gemini</li><li aria-hidden="true">Google Maps</li><li aria-hidden="true">Copilot</li><li aria-hidden="true">Claude</li><li aria-hidden="true">Bing</li>
     </ul>
   </div>
-  <div class="maquettes" data-incline>
-    <div class="case maquette capture-maquette m-site" data-demo><img src="assets/resultats/site-construction-ordinateur.jpg" alt="Haut de page du site de Légaut Construction" loading="lazy"></div>
-    <div class="case maquette capture-maquette tableau m-dash" data-demo><img src="assets/resultats/clics-353-capture.jpg" alt="Search Console : 353 clics contre 14 sur trois mois" loading="lazy"></div>
-  </div>
+  <div class="trois-sites" data-incline><div class="case capture-site ts-gauche" data-demo><img src="assets/resultats/site-gite-ordinateur.jpg" alt="Haut de page du site de Gîtes Cœur de Lot" loading="lazy"></div><div class="case capture-site ts-centre" data-demo><img src="assets/resultats/site-construction-ordinateur.jpg" alt="Haut de page du site de Légaut Construction" loading="lazy"></div><div class="case capture-site ts-droite" data-demo><img src="assets/resultats/site-parquet-ordinateur.jpg" alt="Haut de page du site de 1Parquet" loading="lazy"></div></div>
 </section>
+</div>
 
-<section class="probleme" data-bloc="probleme">
+<section class="probleme remonte" data-bloc="probleme">
   <div class="tete-centree">
     <span class="logo-icone moyen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>
     <h2><span data-mots>Votre site vous fait perdre des clients.</span><br><span data-mots>Tous les jours.</span></h2>
-    <p class="chapeau texte-doux">Un site daté fait fuir les visiteurs en quelques secondes. Un site lent recule sur Google. Un site <span class="orange">sans appel clair</span> ne génère aucune demande, même quand il est bien classé. <span class="gris">Glissez pour voir ce qui change.</span></p>
+    <p class="chapeau texte-doux">Un site daté fait fuir les visiteurs en quelques secondes. Un site lent recule sur Google. Un site <span class="orange">sans appel clair</span> ne génère aucune demande, même quand il est bien classé. <span class="gris">Glissez pour voir l'ancien site de Légaut Construction, puis celui que nous avons livré.</span></p>
     <a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
-  <div class="avant-apres" data-apparait style="--pos:50%">
-    <div class="case aa-apres" aria-label="Capture après à venir"><span class="etiquette-aa droite">Après : site AffluxLabs</span></div>
-    <div class="case sombre aa-avant" aria-label="Capture avant à venir"><span class="etiquette-aa">Avant : site actuel</span></div>
+  <div class="avant-apres aa-images" data-apparait style="--pos:50%">
+    <div class="case aa-apres" data-demo><img src="assets/resultats/legaut-apres.jpg" alt="Nouveau site de Légaut Construction" loading="lazy"><span class="etiquette-aa droite">Après : site AffluxLabs</span></div>
+    <div class="case aa-avant" data-demo><img src="assets/resultats/legaut-avant.jpg" alt="Ancien site de Légaut Construction" loading="lazy"><span class="etiquette-aa">Avant : ancien site</span></div>
     <span class="aa-poignee" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
-    <input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer avant et après">
+    <input type="range" min="0" max="100" value="50" aria-label="Glisser pour comparer l'ancien et le nouveau site">
   </div>
   <div class="trois-col">
     <div data-apparait><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></svg>Plus de demandes</h3><p>Un parcours simple qui pousse à la prise de contact.</p></div>
@@ -81,126 +80,32 @@
   </div>
 </section>
 
-<section class="principes" data-bloc="principes">
-  <div class="tete-centree">
-    <h2 data-mots>Trois principes derrière chaque projet</h2>
-    <p class="chapeau" data-mots>Un site rapide et clair, pensé pour transformer vos visiteurs en demandes de devis.</p>
-  </div>
-  <div class="grille-principes">
-    <article class="principe p1" data-apparait><div class="case" aria-label="Illustration à venir"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Structure pensée pour la vente</h3><p>Chaque page répond à une question de vos clients et les guide vers la prise de contact.</p></article>
-    <article class="principe p2" data-apparait><div class="case" aria-label="Illustration à venir"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13 7 4 4"/></svg>Textes écrits pour vos clients</h3><p>Des textes clairs, dans les mots de votre métier, relus avant la mise en ligne.</p></article>
-    <article class="principe p3" data-apparait><div class="case sombre" aria-label="Illustration à venir"></div><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 9 11l4 4 8-8M15 7h6v6"/></svg>Rapide sur téléphone</h3><p>La majorité de vos visiteurs arrive sur mobile : le site est conçu pour eux d'abord.</p></article>
-  </div>
-  <div class="centre"><a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
-</section>
-
 <section class="realisations" id="realisations" data-bloc="realisations">
   <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="8,100 18,100 38,0 28,0"/><polygon class="b2" points="22,100 28,100 48,0 42,0"/></svg>
-  <div class="fond-defile" aria-hidden="true">
-    <div class="defile droite">
-      <div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div>
-      <div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div>
-    </div>
-  </div>
   <div class="tete-centree claire">
     <p class="signe-par">Résultats suivis par <span class="logo-icone petit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</p>
     <h2 data-mots>Nos résultats clients</h2>
-    <p class="chapeau" data-mots>Des résultats suivis mois après mois, dans Search Console et Analytics.</p>
+    <p class="chapeau" data-mots>Des sites livrés, sur ordinateur et sur téléphone.</p>
     <a class="bouton blanc" href="resultats.html"><span class="lettres">Voir les résultats</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
   <div class="grille-projets">
     <article class="projet c-orange" data-demo data-secteur="Bâtiment" data-solution="Site internet" data-apparait><div class="case capture site"><img src="assets/resultats/site-construction-ordinateur.jpg" alt="Haut de page du site de Légaut Construction" loading="lazy"><img class="capture-mobile" src="assets/resultats/site-construction-mobile.jpg" alt="Version téléphone" loading="lazy"><span class="pastille">Site internet</span></div><p class="type">Maçonnerie · Jura</p><h3>Légaut Construction</h3><p class="chiffre">Site livré<small>ordinateur et téléphone</small></p></article>
     <article class="projet c-bleu" data-demo data-secteur="Bâtiment" data-solution="Site internet" data-apparait><div class="case capture site"><img src="assets/resultats/site-parquet-ordinateur.jpg" alt="Haut de page du site de 1Parquet" loading="lazy"><img class="capture-mobile" src="assets/resultats/site-parquet-mobile.jpg" alt="Version téléphone" loading="lazy"><span class="pastille">Site internet</span></div><p class="type">Rénovation de parquet</p><h3>1Parquet</h3><p class="chiffre">Site livré<small>ordinateur et téléphone</small></p></article>
-    <article class="projet c-vif" data-demo data-secteur="Services" data-solution="Référencement Google" data-apparait><div class="case capture tableau"><img src="assets/resultats/clics-151.jpg" alt="Courbe Search Console : 4 990 clics contre 1 990" loading="lazy"><span class="pastille">Référencement Google</span></div><p class="type">Search Console · 6 mois</p><h3>Référencement Google</h3><p class="chiffre">+151 %<small>de clics depuis Google</small></p></article>
-    <article class="projet c-orange" data-demo data-secteur="Services" data-solution="Référencement Google" data-apparait><div class="case capture tableau"><img src="assets/resultats/clics-130.jpg" alt="Courbe Search Console : 749 clics contre 326" loading="lazy"><span class="pastille">Référencement Google</span></div><p class="type">Search Console · 3 mois</p><h3>Référencement Google</h3><p class="chiffre">+130 %<small>de clics : 749 contre 326</small></p></article>
-    <article class="projet c-gris" data-demo data-secteur="Commerce" data-solution="Site et référencement" data-apparait><div class="case capture tableau"><img src="assets/resultats/achats-95.jpg" alt="Tableau Analytics : 675 utilisateurs et 41 achats" loading="lazy"><span class="pastille">Site et référencement</span></div><p class="type">Analytics · 90 jours</p><h3>Boutique en ligne</h3><p class="chiffre">41 achats<small>soit +95 % sur la période</small></p></article>
-    <article class="projet c-vif" data-demo data-secteur="Services" data-solution="Référencement Google" data-apparait><div class="case capture tableau"><img src="assets/resultats/clics-353.jpg" alt="Courbe Search Console : 353 clics contre 14" loading="lazy"><span class="pastille">Référencement Google</span></div><p class="type">Search Console · 3 mois</p><h3>Site relancé</h3><p class="chiffre">353 clics<small>contre 14 avant</small></p></article>
   </div>
 </section>
 
-<section class="methode" id="methode" data-bloc="methode">
+<section class="methode" data-bloc="methode-site">
   <div class="tete-centree">
     <span class="logo-icone moyen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>
-    <h2 data-mots>La méthode AffluxLabs.</h2>
-    <p class="chapeau" data-mots>Avant d'agir, nous comprenons ce qui compte vraiment pour vous.</p>
+    <h2 data-mots>La méthode AffluxLabs pour votre site.</h2>
+    <p class="chapeau" data-mots>Quatre étapes, de la première question à la mise en ligne.</p>
     <a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
   </div>
   <div class="grille-etapes">
-    <article class="etape e1" data-apparait>
-      <div class="case" aria-label="Illustration à venir"></div>
-      <svg class="dossier" viewBox="0 0 64 52" aria-hidden="true"><path d="M2 8a6 6 0 0 1 6-6h14l6 6h28a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6Z"/></svg>
-      <span class="numero">1.</span>
-      <h3>Votre site.</h3>
-      <p>Créé ou refait pour transformer vos visiteurs en demandes.</p>
-    </article>
-    <article class="etape e2" data-apparait>
-      <div class="case" aria-label="Illustration à venir"></div>
-      <svg class="curseur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 20 12l-7 1.5L9.5 21Z"/></svg>
-      <span class="numero">2.</span>
-      <h3>Référencement naturel.</h3>
-      <p>SEO et GEO : vos pages montent sur Google et votre nom apparaît dans les réponses des IA.</p>
-    </article>
-    <article class="etape e3" data-apparait>
-      <div class="case" aria-label="Illustration à venir"></div>
-      <span class="numero">3.</span>
-      <h3>Google Ads.</h3>
-      <p>Des demandes dès les premières semaines, avec un budget suivi chaque semaine.</p>
-    </article>
-    <article class="etape e4" data-apparait>
-      <div class="case sombre" aria-label="Illustration à venir"></div>
-      <svg class="curseur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 20 12l-7 1.5L9.5 21Z"/></svg>
-      <span class="numero">4.</span>
-      <h3>IA Ads.</h3>
-      <p>Vos annonces dans les assistants IA, prêtes dès l'ouverture des régies.</p>
-    </article>
-  </div>
-</section>
-
-<section class="avis" id="avis" data-bloc="avis">
-  <div class="tete-centree">
-    <div class="pastille-avatars" data-apparait><span class="case avatar mini"></span><span class="case avatar mini"></span><span class="case avatar mini"></span><span>Premiers clients en cours</span></div>
-    <h2 data-mots>Ce que nos clients diront de nous</h2>
-  </div>
-  <div class="carte-video" data-apparait>
-    <div class="case sombre" aria-label="Vidéo de présentation à venir">
-      <span class="titre-video">Les avis <span class="souligne">vidéo</span></span>
-      <span class="lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></span>
-    </div>
-  </div>
-  <div class="grille-avis">
-    <div class="colonne">
-      <div class="carte-avis" data-apparait><svg class="reseau" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><path d="M17.5 6.5v.01"/></svg><p>« Ici, le retour d'un client sur son nouveau site, publié avec son accord. Nous n'inventons aucun avis. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Gérant · Ville</small></div></div></div>
-      <div class="carte-avis" data-apparait><svg class="reseau" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg><p>« Ici, ce qu'un client a constaté sur Google après trois mois. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Gérante · Ville</small></div></div></div>
-    </div>
-    <div class="colonne">
-      <div class="carte-avis" data-apparait><svg class="reseau" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg><p>« Ici, le témoignage d'un client cité pour la première fois par ChatGPT dans sa ville. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Fondateur · Ville</small></div></div></div>
-      <div class="carte-avis" data-apparait><svg class="reseau" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><path d="M17.5 6.5v.01"/></svg><p>« Ici, l'avis d'un client sur le suivi mensuel. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Dirigeant · Ville</small></div></div></div>
-    </div>
-    <div class="colonne">
-      <div class="carte-avis" data-apparait><svg class="reseau" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 10v7"/></svg><p>« Ici, le retour d'un client sur ses premières demandes venues de Google Ads. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Artisan · Ville</small></div></div></div>
-      <div class="carte-avis" data-apparait><svg class="reseau" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><path d="M17.5 6.5v.01"/></svg><p>« Ici, un avis publié tel quel, sans retouche. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Gérant · Ville</small></div></div></div>
-    </div>
-    <div class="fondu" aria-hidden="true"></div>
-  </div>
-  <div class="boutons">
-    <a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-    <a class="bouton blanc" href="avis.html"><span class="lettres">Voir tous les avis</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-  </div>
-  <p class="engagements">Diagnostic offert · 45 minutes · Sans engagement</p>
-</section>
-
-<section class="offre" id="offre" data-bloc="offre">
-  <div class="tete-centree"><h2 data-mots>Une proposition écrite, à votre mesure.</h2></div>
-  <div class="offre-grille">
-    <div class="carte-offre" data-apparait>
-      <div class="offre-tete"><div><p class="etiquette-logo"><span class="logo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</p><h3>Création et refonte de site</h3><p class="offre-sous">Un site rapide et clair, pensé pour transformer vos visiteurs en demandes de devis.</p></div><p class="offre-prix">Sur devis<small>après le diagnostic</small></p></div>
-      <div class="offre-item"><strong>Prêt pour Google et les IA</strong><p>Structure, balises et données organisées pour être compris par les moteurs et les assistants IA.</p></div>
-      <div class="offre-item"><strong>Formulaires et appels suivis</strong><p>Chaque demande est mesurée : vous savez d'où viennent vos clients.</p></div>
-      <div class="offre-item"><strong>À votre nom</strong><p>Nom de domaine, hébergement et accès vous appartiennent dès le premier jour.</p></div>
-      <ul class="liste-cochee"><li><svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Diagnostic offert de 45 minutes</li><li><svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Proposition écrite avant tout engagement</li><li><svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Comptes et accès à votre nom</li><li><svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Un seul interlocuteur</li><li><svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Rapport et point chaque mois</li><li><svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Sans engagement à l'année</li></ul>
-      <a class="bouton noir" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-    </div>
-    <div class="offre-defile" aria-hidden="true"><div class="defile-v"><div class="case maquette-v"></div><div class="case maquette-v"></div><div class="case maquette-v"></div><div class="case maquette-v"></div><div class="case maquette-v"></div><div class="case maquette-v"></div><div class="case maquette-v"></div><div class="case maquette-v"></div></div></div>
+    <article class="etape e1" data-apparait><div class="case" aria-label="Illustration à venir"></div><span class="numero">1.</span><h3>Audit de votre avatar client.</h3><p>Qui sont vos clients, ce qu'ils cherchent et ce qui les fait choisir. Tout le site part de là.</p></article>
+    <article class="etape e2" data-apparait><div class="case" aria-label="Illustration à venir"></div><span class="numero">2.</span><h3>Première version ordinateur et mobile.</h3><p>Une première version complète, sur ordinateur et sur téléphone, que vous voyez et commentez.</p></article>
+    <article class="etape e3" data-apparait><div class="case" aria-label="Illustration à venir"></div><span class="numero">3.</span><h3>Implémentation du référencement.</h3><p>Structure, balises et contenus posés pour que Google et les IA comprennent votre offre.</p></article>
+    <article class="etape e4" data-apparait><div class="case sombre" aria-label="Illustration à venir"></div><span class="numero">4.</span><h3>Validation finale et mise en ligne.</h3><p>Vous validez chaque page, nous mettons en ligne et tout reste à votre nom.</p></article>
   </div>
 </section>
 
@@ -220,29 +125,17 @@
   </div>
 </section>
 
-<section class="reservation" id="reservation" data-bloc="reservation">
-  <div class="carte-resa">
+<section class="appel" id="appel" data-bloc="appel">
+  <div class="carte-appel">
     <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="58,100 68,100 88,0 78,0"/><polygon class="b2" points="72,100 78,100 98,0 92,0"/></svg>
-    <div class="resa-texte">
-      <p class="etiquette-logo claire"><span class="logo-icone clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</p>
-      <h2 data-mots>Faites votre diagnostic dès maintenant.</h2>
-      <p class="chapeau" data-mots>45 minutes pour comprendre votre situation, sans engagement, avec :</p>
-      <div class="fondateurs"><div class="case avatar" aria-label="Photo à venir"></div><div class="case avatar" aria-label="Photo à venir"></div><div><strong>Nathan et Tom</strong><small>Fondateurs de AffluxLabs</small></div></div>
-      <ul class="outils"><li>Google</li><li>Search Console</li><li>Analytics</li><li>Google Ads</li><li>ChatGPT</li><li>Perplexity</li><li>Gemini</li><li>Google Maps</li></ul>
-    </div>
-    <div class="telephone" data-apparait>
-      <span class="encoche" aria-hidden="true"></span>
-      <form class="etapes-form" data-etapes novalidate>
-        <p class="etape-compteur"><span>1</span> / 4</p>
-        <fieldset class="active"><legend>Vos coordonnées</legend><p class="pourquoi">Pour vous envoyer la confirmation et vous joindre le jour du diagnostic.</p><div class="deux"><label>Prénom<input name="prenom" autocomplete="given-name" required></label><label>Nom<input name="nom" autocomplete="family-name" required></label></div><label>E-mail<input name="email" type="email" autocomplete="email" required></label><label>Téléphone (WhatsApp)<input name="telephone" type="tel" autocomplete="tel" required></label></fieldset>
-        <fieldset><legend>Votre entreprise</legend><label>Parlez-nous de votre entreprise<small>Pour préparer votre diagnostic avec vos mots.</small><textarea name="entreprise" rows="3" required></textarea></label><label>Votre site internet<small>Pour préparer votre diagnostic.</small><input name="site" type="url" placeholder="https://"></label></fieldset>
-        <fieldset><legend>Votre situation</legend><p class="choix-titre">Chiffre d'affaires annuel<small>Pour vous proposer ce qui correspond à votre taille.</small></p><div class="choix"><label><input type="radio" name="ca" value="moins-1-5" required>Moins de 1,5 M€</label><label><input type="radio" name="ca" value="1-5-3">1,5 à 3 M€</label><label><input type="radio" name="ca" value="3-10">3 à 10 M€</label><label><input type="radio" name="ca" value="plus-10">Plus de 10 M€</label></div><p class="choix-titre">Êtes-vous prêt à investir dans votre acquisition cette année ?<small>Pour ne pas vous faire perdre de temps.</small></p><div class="choix"><label><input type="radio" name="investir" value="oui" required>Oui</label><label><input type="radio" name="investir" value="non">Pas pour l'instant</label></div></fieldset>
-        <fieldset><legend>Votre diagnostic</legend><p class="choix-titre">Souhaitez-vous recevoir votre diagnostic ?<small>Nous le préparons à partir de votre site, puis nous vous le présentons en visio.</small></p><div class="choix"><label><input type="radio" name="audit" value="oui" required>Oui</label><label><input type="radio" name="audit" value="non">Non</label></div><label class="case-cocher"><input type="checkbox" name="present" required>Je serai présent à mon diagnostic</label></fieldset>
-        <button type="button" class="bouton orange" data-suivant><span class="lettres">Continuer</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></button>
-        <p class="mention-demo">Formulaire de démonstration, pas encore relié : écrivez-nous à contact@exemple.fr.</p>
-        <p class="merci" hidden>Merci. Ce formulaire n'envoie encore rien : écrivez-nous à contact@exemple.fr pour faire votre diagnostic.</p>
-        <p class="hors-cible" hidden>Merci. Pour l'instant, nous accompagnons des entreprises d'au moins 1,5 M€ de chiffre d'affaires prêtes à investir : nous vous enverrons des ressources pour avancer de votre côté.</p>
-      </form>
+    <div class="bulle-avis b-gauche" aria-label="Avis client à venir"><p>« Le premier avis de nos clients prendra cette place. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Secteur · Ville</small></div></div></div>
+    <div class="bulle-avis b-droite" aria-label="Avis client à venir"><p>« Publié mot pour mot, avec son accord. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Secteur · Ville</small></div></div></div>
+    <div class="contenu-appel">
+      <p class="logo-complet"><span class="logo-icone moyen clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</p>
+      <h2><span class="leger" data-mots>Vous savez comment nous travaillons.</span><br><span data-mots>Faites le diagnostic de votre visibilité.</span></h2>
+      <p data-mots>Le diagnostic est offert. Vous repartez avec un plan, même si nous ne travaillons pas ensemble.</p>
+      <div class="boutons-appel"><a class="bouton orange" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="bouton blanc" href="resultats.html"><span class="lettres">Voir les résultats</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+      <p class="pastilles-appel"><span>Diagnostic offert</span><span>45 minutes en visio</span><span>Avec Nathan et Tom</span></p>
     </div>
   </div>
 </section>
@@ -272,6 +165,6 @@
   <p class="geant" aria-hidden="true">AffluxLabs<svg class="signe" viewBox="0 0 24 24"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></p>
 </footer>
 
-<script src="assets/site.js?v=20"></script>
+<script src="assets/site.js?v=21"></script>
 </body>
 </html>

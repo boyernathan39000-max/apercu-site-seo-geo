@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20">
+<link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body data-modele="projets">
 <div class="voile" aria-hidden="true"></div>
@@ -19,12 +19,12 @@
   <a class="logo" href="index.html" aria-label="AffluxLabs, accueil"><span class="logo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</a>
   <nav aria-label="Navigation principale">
     <a href="index.html">Accueil</a>
-    <div class="deroulant"><a href="services.html">Services <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></a>
+    <div class="deroulant"><span class="lien-menu" tabindex="0">Services <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></span>
       <div class="sous-menu">
         <a href="service-site-internet.html"><strong>Site internet</strong><small>Création et refonte</small></a>
-        <a href="service-referencement-google-ia.html"><strong>Google et IA</strong><small>Référencement et citations</small></a>
+        <a href="service-referencement-google-ia.html"><strong>SEO et GEO</strong><small>Google et réponses des IA</small></a>
         <a href="service-google-ads.html"><strong>Google Ads</strong><small>Demandes rapides</small></a>
-        <a href="service-publicite-ia.html"><strong>Publicité IA</strong><small>Bientôt</small></a>
+        <a href="service-publicite-ia.html"><strong>IA Ads</strong><small>Bientôt</small></a>
       </div>
     </div>
     <a href="methode.html">Méthode</a>
@@ -81,15 +81,14 @@
 <section class="appel" id="appel" data-bloc="appel">
   <div class="carte-appel">
     <svg class="bandes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon class="b1" points="58,100 68,100 88,0 78,0"/><polygon class="b2" points="72,100 78,100 98,0 92,0"/></svg>
-    <div class="rangs" aria-hidden="true">
-      <div class="defile gauche"><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div></div>
-      <div class="defile droite"><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div><div class="case sombre vignette"></div></div>
-    </div>
+    <div class="bulle-avis b-gauche" aria-label="Avis client à venir"><p>« Le premier avis de nos clients prendra cette place. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Secteur · Ville</small></div></div></div>
+    <div class="bulle-avis b-droite" aria-label="Avis client à venir"><p>« Publié mot pour mot, avec son accord. »</p><div class="auteur"><div class="case avatar"></div><div><strong>Client à venir</strong><small>Secteur · Ville</small></div></div></div>
     <div class="contenu-appel">
-      <span class="logo-icone moyen clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>
+      <p class="logo-complet"><span class="logo-icone moyen clair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></span>AffluxLabs</p>
       <h2><span class="leger" data-mots>Vous savez comment nous travaillons.</span><br><span data-mots>Faites le diagnostic de votre visibilité.</span></h2>
       <p data-mots>Le diagnostic est offert. Vous repartez avec un plan, même si nous ne travaillons pas ensemble.</p>
-      <a class="bouton orange" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      <div class="boutons-appel"><a class="bouton orange" href="reserver.html"><span class="lettres">Faire mon diagnostic</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="bouton blanc" href="resultats.html"><span class="lettres">Voir les résultats</span><svg class="fleche" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+      <p class="pastilles-appel"><span>Diagnostic offert</span><span>45 minutes en visio</span><span>Avec Nathan et Tom</span></p>
     </div>
   </div>
 </section>
@@ -119,6 +118,6 @@
   <p class="geant" aria-hidden="true">AffluxLabs<svg class="signe" viewBox="0 0 24 24"><path d="M3 15.5 11 7.5h4.5L7.5 15.5Z"/><path opacity=".75" d="M10.5 17.5 18.5 9.5V14l-3.5 3.5Z"/></svg></p>
 </footer>
 
-<script src="assets/site.js?v=20"></script>
+<script src="assets/site.js?v=21"></script>
 </body>
 </html>

@@ -110,3 +110,46 @@ document.querySelectorAll('.bouton .lettres').forEach(l => {
   l.setAttribute('aria-label', texte);
   l.innerHTML = [...texte].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
 });
+
+// Diagnostic : calendrier de démonstration (jours ouvrés après aujourd'hui, puis créneaux, puis coordonnées)
+document.querySelectorAll('[data-calendrier]').forEach(cal => {
+  const grille = cal.querySelector('[data-grille]'), titre = cal.querySelector('[data-titre-mois]');
+  const jours = cal.querySelector('.cal-jours'), blocCreneaux = cal.querySelector('.cal-creneaux'), form = cal.querySelector('.cal-form');
+  const HEURES = ['9 h 00', '10 h 00', '11 h 00', '14 h 00', '15 h 00', '16 h 00'];
+  const auj = new Date(); auj.setHours(0, 0, 0, 0);
+  const debut = new Date(auj.getFullYear(), auj.getMonth(), 1);
+  let mois = new Date(debut), jour = null;
+  const fmt = (d, o) => d.toLocaleDateString('fr-FR', o);
+  const dessine = () => {
+    titre.textContent = fmt(mois, { month: 'long', year: 'numeric' });
+    cal.querySelector('[data-mois="-1"]').disabled = mois <= debut;
+    const vide = (new Date(mois.getFullYear(), mois.getMonth(), 1).getDay() + 6) % 7;
+    const n = new Date(mois.getFullYear(), mois.getMonth() + 1, 0).getDate();
+    grille.innerHTML = '<span></span>'.repeat(vide) + Array.from({ length: n }, (_, i) => {
+      const d = new Date(mois.getFullYear(), mois.getMonth(), i + 1), ouvre = d > auj && d.getDay() % 6 !== 0;
+      return `<button type="button" ${ouvre ? `class="dispo${jour && +d === +jour ? ' choisi' : ''}" data-jour="${+d}"` : 'disabled'}>${i + 1}</button>`;
+    }).join('');
+  };
+  cal.querySelectorAll('[data-mois]').forEach(b => b.addEventListener('click', () => { mois.setMonth(mois.getMonth() + +b.dataset.mois); dessine(); }));
+  grille.addEventListener('click', e => {
+    const b = e.target.closest('[data-jour]'); if (!b) return;
+    jour = new Date(+b.dataset.jour); dessine();
+    cal.querySelector('[data-jour-choisi]').textContent = `Créneaux du ${fmt(jour, { weekday: 'long', day: 'numeric', month: 'long' })}`;
+    cal.querySelector('[data-creneaux]').innerHTML = HEURES.map(h => `<button type="button">${h}</button>`).join('');
+    blocCreneaux.hidden = false;
+  });
+  cal.querySelector('[data-creneaux]').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cal.querySelector('[data-resume]').textContent = `Diagnostic du ${fmt(jour, { weekday: 'long', day: 'numeric', month: 'long' })} à ${b.textContent}`;
+    jours.hidden = blocCreneaux.hidden = true; form.hidden = false;
+  });
+  form.querySelector('[data-retour]').addEventListener('click', () => { form.hidden = true; jours.hidden = blocCreneaux.hidden = false; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const manque = [...form.querySelectorAll('[required]')].find(c => !c.checkValidity());
+    if (manque) { manque.reportValidity(); return; }
+    form.querySelectorAll('label, .deux, .bouton, [data-retour]').forEach(el => el.hidden = true);
+    form.querySelector('.merci').hidden = false;
+  });
+  dessine();
+});
