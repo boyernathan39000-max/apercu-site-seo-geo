@@ -1580,7 +1580,7 @@ main .faq > .col-collante:not(#_):not(#_) { position: sticky; z-index: 1; }
 .mini-tete small { padding: 2px 8px; border-radius: 20px; background: var(--orange-pale); color: var(--orange); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
 .mini-pied { margin-top: 10px; font-size: 12px; color: rgba(0, 6, 51, .55); }
 .jauge { position: relative; height: 10px; margin-top: 14px; border-radius: 10px; background: rgba(0, 6, 51, .08); }
-.jauge span { position: absolute; inset: 0 auto 0 0; border-radius: 10px; background: linear-gradient(90deg, var(--orange), #ff8a5c); }
+.jauge span { position: absolute; inset: 0 auto 0 0; border-radius: 10px; background: linear-gradient(90deg, var(--orange), rgba(255, 73, 32, .55)); }
 .jauge::after { content: ""; position: absolute; right: 0; top: -5px; bottom: -5px; width: 2px; border-radius: 2px; background: var(--nuit); }
 .pastilles-g { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .pastilles-g li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 40px; background: var(--blanc); font-size: 14px; box-shadow: rgba(0, 6, 51, .08) 0 4px 14px; }
@@ -1637,18 +1637,22 @@ main .faq > .col-collante:not(#_):not(#_) { position: sticky; z-index: 1; }
 .cal-invite { margin: 18px 0 0; font-size: 16px; color: rgba(0, 6, 51, .65); }
 .planning .cal-titre { margin: 0 0 12px; font-size: 16px; }
 .planning .creneaux button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 10px; color: var(--nuit); border: 1px solid rgba(0, 6, 51, .1); background: var(--clair); }
-.planning .creneaux button.libre::before, .cal-legende .libre::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22a55b; }
+.planning .creneaux button.libre::before, .cal-legende .libre::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
 .planning .creneaux button.libre:hover { border-color: var(--orange); background: var(--orange-pale); }
-.planning .creneaux button.pris { border-color: rgba(214, 48, 40, .7); background: rgba(214, 48, 40, .08); color: rgba(214, 48, 40, .85); text-decoration: line-through; cursor: not-allowed; }
+.planning .creneaux button.pris { border-color: rgba(160, 165, 197, .7); background: rgba(160, 165, 197, .12); color: rgba(160, 165, 197, 1); text-decoration: line-through; cursor: not-allowed; }
 .cal-legende { display: flex; justify-content: flex-end; gap: 16px; margin: 14px 0 0; font-size: 14px; font-weight: 600; }
 .cal-legende span { display: inline-flex; align-items: center; gap: 6px; }
-.cal-legende .pris { color: rgba(214, 48, 40, .85); text-decoration: line-through; }
+.cal-legende .pris { color: rgba(160, 165, 197, 1); text-decoration: line-through; }
 .planning .cal-form { max-width: 520px; margin: 0 auto; }
 @media (max-width: 860px) { .plan-corps { grid-template-columns: 1fr; } .calendrier-cadre.planning:not(#_) { padding: 22px 16px; } }
 /* Règles de publication sur fond clair (Résultats) */
-.regles:not(.fonce) .carte-verre { background: #fff; box-shadow: 0 0 0 1px rgba(0, 6, 51, .08), 0 24px 48px rgba(0, 6, 51, .08); backdrop-filter: none; }
+.regles:not(.fonce) .carte-verre { background: #FBF9F4; box-shadow: 0 0 0 1px rgba(0, 6, 51, .08), 0 24px 48px rgba(0, 6, 51, .08); backdrop-filter: none; }
 /* Méthode : parcours resserré pour garder la page autour de moitié foncée */
 .parcours .pas:not(#_) { padding-block: 8px; }
 main > section.parcours-sec.fonce .tete-centree + .parcours:not(#_) { margin-top: 40px; }
 .parcours .pas:not(#_) { padding-block: 0; }
 main > section.education.fonce.lueur-cote:not(#_) { padding-top: 70px !important; padding-bottom: 70px !important; }
+/* Case d'appel : le titre sur 2 lignes est plus large, les bulles restent hors du texte */
+@media (min-width: 1241px) { .carte-appel .b-gauche:not(#_) { left: 24px; top: 28px; } .carte-appel .b-droite:not(#_) { right: 24px; bottom: 28px; } }
+.faq .chapeau:not(#_) { font-size: 18px; }
+@media (max-width: 760px) { .contenu-appel h2:not(#_) { font-size: 30px; } }
