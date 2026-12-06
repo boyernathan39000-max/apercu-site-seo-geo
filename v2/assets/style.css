@@ -92,9 +92,6 @@ h2 { font-size: 40px; line-height: 1; letter-spacing: -.045em; }
 /* HÉROS */
 .heros { position: relative; overflow: hidden; padding: 130px 20px 0; text-align: center; background: linear-gradient(180deg, var(--clair) 0%, var(--blanc) 100%); }
 .heros > *:not(.bandes) { position: relative; z-index: 1; }
-.badges { display: flex; align-items: center; justify-content: center; gap: 20px; height: 50px; }
-.badge-carre { width: 50px; height: 50px; border-radius: 12px; }
-.badge-large { width: 108px; height: 30px; border-radius: 6px; }
 .trait { font-size: 21px; color: rgba(0, 6, 51, .14); }
 .titre-heros { margin-top: 30px; font-size: 63px; font-weight: 600; line-height: 1.1; letter-spacing: -.045em; }
 .etincelle { display: inline-block; width: 22px; height: 22px; margin: 0 0 30px 4px; fill: var(--orange); vertical-align: middle; animation: scintille 2.4s ease-in-out infinite; }
@@ -621,7 +618,6 @@ details p { padding: 0 20px 20px; font-size: 15px; line-height: 1.5; color: var(
 /* Héros : texte à gauche, vidéo à droite, dégradé qui monte vers les bandes puis redescend */
 .heros:not(.heros-page)::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(202, 210, 240, 0) 0%, rgba(202, 210, 240, .18) 35%, rgba(202, 210, 240, .55) 66%, rgba(202, 210, 240, .55) 84%, rgba(202, 210, 240, 0) 100%); }
 .heros-grille { display: grid; grid-template-columns: minmax(0, 600px) minmax(0, 560px); justify-content: space-between; align-items: center; gap: 40px; max-width: 1265px; margin: 0 auto; padding: 0 50px 40px; text-align: left; }
-.heros-grille .badges { justify-content: flex-start; }
 .heros-grille .titre-heros { font-size: 56px; }
 .heros-grille .sous-heros { margin-left: 0; max-width: 540px; }
 .heros-grille .boutons { justify-content: flex-start; }
