@@ -153,3 +153,22 @@ document.querySelectorAll('[data-calendrier]').forEach(cal => {
   });
   dessine();
 });
+
+// Méthode : la ligne qui relie les cases du parcours, recalculée selon leur position réelle
+document.querySelectorAll('[data-chemin]').forEach(svg => {
+  const boite = svg.parentElement, trait = svg.querySelector('path');
+  const trace = () => {
+    const b = boite.getBoundingClientRect(), pas = [...boite.querySelectorAll('.pas')].map(e => e.getBoundingClientRect());
+    svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+    let d = '';
+    pas.slice(1).forEach((c, i) => {
+      const a = pas[i], versDroite = c.left > a.left;
+      const x1 = (versDroite ? a.right : a.left)-b.left, y1 = a.top + a.height * .55-b.top;
+      const x2 = c.left + c.width / 2-b.left, y2 = c.top-b.top;
+      d += `M${x1} ${y1}C${x1 + (versDroite ? 140 : -140)} ${y1} ${x2} ${y2-110} ${x2} ${y2}`;
+    });
+    trait.setAttribute('d', d);
+  };
+  trace(); addEventListener('load', trace); addEventListener('resize', trace);
+  if ('ResizeObserver' in window) new ResizeObserver(trace).observe(boite);
+});
