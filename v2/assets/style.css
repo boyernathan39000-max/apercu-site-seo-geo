@@ -1656,3 +1656,41 @@ main > section.education.fonce.lueur-cote:not(#_) { padding-top: 70px !important
 @media (min-width: 1241px) { .carte-appel .b-gauche:not(#_) { left: 24px; top: 28px; } .carte-appel .b-droite:not(#_) { right: 24px; bottom: 28px; } }
 .faq .chapeau:not(#_) { font-size: 18px; }
 @media (max-width: 760px) { .contenu-appel h2:not(#_) { font-size: 30px; } }
+/* Accueil : plus de bande défilante dans le héros (série 3, 06/12/2026) */
+.haut-accueil.sans-defile .logos-titre, .haut-accueil.sans-defile .logos .masque { display: none; }
+/* Carrousels de résultats, repris du site d'OBT (série 3, 06/12/2026) */
+.carrousel { position: relative; margin-top: 56px; }
+.carrousel-suite { margin-top: 48px; }
+.car-vue { overflow: hidden; padding-block: 16px; margin-block: -16px; }
+.car-piste { display: flex; align-items: flex-start; gap: 24px; margin: 0; padding: 0; list-style: none; transition: transform .8s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.car-carte { flex: 0 0 auto; width: min(88vw, 760px); transition: opacity .5s ease, transform .5s ease, filter .5s ease; }
+.car-carte[aria-hidden="true"] { opacity: .35; transform: scale(.92); }
+.car-carte.proche { filter: blur(7px); }
+.car-ouvre { overflow: hidden; border-radius: 16px; background: var(--blanc); color: var(--nuit); box-shadow: 0 24px 48px rgba(0, 6, 51, .25); transition: transform .25s ease; }
+@media (hover: hover) { .car-carte[aria-hidden="false"] .car-ouvre:hover { transform: scale(1.02); box-shadow: 0 0 0 2px var(--orange), 0 24px 48px rgba(0, 6, 51, .25); } }
+.car-image { position: relative; aspect-ratio: 16 / 9; background: var(--clair); }
+.car-image > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.car-image .capture-mobile { position: absolute; right: 28px; bottom: -1px; width: 22%; border-radius: 14px 14px 0 0; box-shadow: 0 10px 30px rgba(0, 6, 51, .3); }
+.car-image .pastille { position: absolute; top: 16px; right: 16px; padding: 6px 14px; border-radius: 999px; background: var(--orange); color: var(--creme); font-size: 13px; font-weight: 600; }
+.car-legende { display: flex; flex-direction: column; gap: 4px; padding: 22px 26px 24px 30px; border-top: 1px solid rgba(0, 6, 51, .08); }
+.car-type { font-size: 13px; color: var(--texte-doux); }
+.car-titre { font-size: 26px; font-weight: 500; letter-spacing: -.03em; }
+.car-chiffre { font-size: 22px; font-weight: 500; color: var(--orange); }
+.car-chiffre small { font-size: 15px; font-weight: 300; color: var(--texte-doux); }
+.car-fleche { position: absolute; top: 50%; z-index: 5; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--orange); color: var(--creme); transform: translateY(-50%); cursor: pointer; transition: background .2s, transform .2s; }
+.car-fleche:hover { background: var(--creme); color: var(--nuit); }
+.car-fleche svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.car-prec { left: clamp(16px, 8vw, 170px); }
+.car-prec svg { transform: scaleX(-1); }
+.car-suiv { right: clamp(16px, 8vw, 170px); }
+.car-titre-serie { margin-top: 56px; text-align: center; }
+.car-titre-serie + .carrousel { margin-top: 20px; }
+@media (max-width: 768px) {
+  .car-legende { padding: 16px 16px 18px 20px; }
+  .car-titre { font-size: 18px; } .car-chiffre { font-size: 17px; }
+  .car-fleche { width: 38px; height: 38px; } .car-prec { left: 8px; } .car-suiv { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .car-piste { transition: none; } }
+.car-ouvre .car-type:not(#_), .car-ouvre .car-chiffre small:not(#_) { color: rgba(0, 6, 51, .6); }
+.car-ouvre .car-titre:not(#_) { color: var(--nuit); }
+.cache-ecran { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

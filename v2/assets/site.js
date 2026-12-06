@@ -30,8 +30,10 @@ const SOMBRE = '.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-f
 const suites = () => {
   const blocs = [...document.querySelectorAll('main > *')].filter(b => b.offsetHeight);
   // un clair collé à un foncé commence (ou finit) au bord exact du foncé : la marge crème passe dans le clair
-  blocs.forEach(b => { ['margin-top', 'padding-top', 'margin-bottom', 'padding-bottom'].forEach(x => b.style.removeProperty(x)); delete b.dataset.absorbe; });
+  blocs.forEach(b => { ['margin-top', 'padding-top', 'margin-bottom', 'padding-bottom'].forEach(x => b.style.removeProperty(x)); delete b.dataset.absorbe; delete b.dataset.chevauche; });
   const met = (b, x, v) => b.style.setProperty(x, v + 'px', 'important');
+  // deux foncés collés : le second chevauche le premier d'un pixel, la jointure (souvent à une fraction de pixel) ne laisse plus de trait sur les bandes
+  blocs.forEach((b, i) => { const av = blocs[i - 1]; if (av && b.matches(SOMBRE) && av.matches(SOMBRE)) { met(b, 'margin-top', parseFloat(getComputedStyle(b).marginTop) - 1); met(b, 'padding-top', parseFloat(getComputedStyle(b).paddingTop) + 1); b.dataset.chevauche = ''; } });
   blocs.forEach((b, i) => {
     if (b.matches(SOMBRE)) return;
     const av = blocs[i - 1], ap = blocs[i + 1], s = getComputedStyle(b);
@@ -44,7 +46,9 @@ const suites = () => {
   let dernierBas = -Infinity;
   runs.forEach((r, n) => {
     const R = r.m.map(m => m.getBoundingClientRect());
-    const haut = R[0].top, gauche = Math.min(...R.map(x => x.left)), large = Math.max(...R.map(x => x.right)) - gauche;
+    // data-sans-bandes : les premiers blocs de la suite ainsi marqués n'ont pas de bandes, la paire commence au bloc suivant (accueil : la méthode)
+    let d0 = 0; while (d0 < r.m.length - 1 && r.m[d0].hasAttribute('data-sans-bandes')) d0++;
+    const haut = R[d0].top, gauche = Math.min(...R.map(x => x.left)), large = Math.max(...R.map(x => x.right)) - gauche;
     // fin des bandes : un élément marqué data-fin-bandes (capture sous le héros de l'accueil) arrête la paire
     const fin = r.m.map(m => m.querySelector('[data-fin-bandes]')).find(Boolean);
     const bas = fin ? fin.getBoundingClientRect().top : R[R.length - 1].bottom, h = bas - haut;
@@ -54,12 +58,12 @@ const suites = () => {
     // longue suite : la paire traverse en diagonale, du quart droit en haut vers la gauche en bas
     const droite = !r.s || r.m[0].matches('.heros, .haut-accueil') ? .18 * large : Math.max(.04 * large, Math.min(.18 * large, large * .5 - .364 * h));
     r.m.forEach((m, k) => {
-      const y = R[k].top - haut;
-      m.style.setProperty('--suite-y', y + 'px'); m.style.setProperty('--suite-h', R[R.length - 1].bottom - haut + 'px');
+      const y = R[k].top - haut, yf = R[k].top - R[0].top;
+      m.style.setProperty('--suite-y', yf + 'px'); m.style.setProperty('--suite-h', R[R.length - 1].bottom - R[0].top + 'px');
       m.style.setProperty('--suite-x', R[k].left - gauche + 'px'); m.style.setProperty('--suite-w', large + 'px');
       m.style.setProperty('--suite-bas', R[R.length - 1].bottom - R[k].bottom + 'px');
       m.querySelectorAll(':scope > div.bandes, :scope > .heros > div.bandes').forEach(x => { if (x !== modele && !x.dataset.suite) x.remove(); });
-      if (!modele) return;
+      if (!modele || k < d0) { m.querySelector(':scope > div.bandes[data-suite]')?.remove(); return; }
       let bd = m.querySelector(':scope > div.bandes[data-suite]');
       if (!bd) { bd = modele.cloneNode(true); bd.dataset.suite = n; bd.classList.remove('gauche'); m.prepend(bd); }
       Object.assign(bd.style, { top: -y + 'px', height: h + 'px', left: gauche - R[k].left + 'px', width: large + 'px', right: 'auto', bottom: 'auto', visibility: '' });
@@ -248,4 +252,29 @@ document.querySelectorAll('[data-chemin]').forEach(svg => {
   };
   trace(); addEventListener('load', trace); addEventListener('resize', trace);
   if ('ResizeObserver' in window) new ResizeObserver(trace).observe(boite);
+});
+
+// Carrousels de résultats (série 3, 06/12/2026), même principe que « Nos réalisations » du site d'OBT :
+// trois copies de la série, on démarre au milieu et on recale sans transition quand on en sort.
+document.querySelectorAll('[data-carrousel]').forEach(root => {
+  const piste = root.querySelector('[data-car-piste]'), vue = root.querySelector('.car-vue');
+  const origine = [...piste.children], n = origine.length; if (!n) return;
+  const copie = () => { const f = document.createDocumentFragment(); origine.forEach(o => { const c = o.cloneNode(true); c.dataset.carCopie = ''; f.appendChild(c); }); return f; };
+  piste.prepend(copie()); piste.append(copie());
+  const diapos = [...piste.children]; let i = n, garde;
+  const place = (anime) => {
+    const a = diapos[i]; piste.style.transition = anime ? '' : 'none';
+    const dx = (vue.clientWidth - a.offsetWidth) / 2 - a.offsetLeft;
+    piste.style.transform = 'translateX(' + dx + 'px)';
+    if (!anime) { void piste.offsetWidth; piste.style.transition = ''; }
+    diapos.forEach((d, k) => { d.setAttribute('aria-hidden', k === i ? 'false' : 'true'); d.classList.toggle('proche', k === i - 1 || k === i + 1); });
+  };
+  const recale = () => { const avant = i; while (i < n) i += n; while (i >= 2 * n) i -= n; if (i !== avant) place(false); };
+  const va = (p) => { const s = i + p; if (s < 0 || s >= 3 * n) return; i = s; place(true); clearTimeout(garde); garde = setTimeout(recale, 1000); };
+  piste.addEventListener('transitionend', e => { if (e.target === piste && e.propertyName === 'transform') recale(); });
+  root.querySelector('[data-car-prec]').addEventListener('click', () => va(-1));
+  root.querySelector('[data-car-suiv]').addEventListener('click', () => va(1));
+  root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') va(-1); if (e.key === 'ArrowRight') va(1); });
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => place(false), 120); });
+  place(false); addEventListener('load', () => place(false));
 });
