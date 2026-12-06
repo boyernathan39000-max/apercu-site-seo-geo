@@ -9,3 +9,18 @@
 - Publié, ENLIGNE-OK, GATES.md : ALL MET (88).
 
 - 06/12/2026, soir : cases « Badge à venir » retirées de tous les héros (G89), publié, ENLIGNE-OK.
+
+## 06/12/2026, nuit : charte intégrée, icône retirée des sections, sections variées
+- Charte d'AffluxLabs sur tout le site (pied de page inchangé) : Inter Tight 300 à 600, titres 56/44 en 500, logo à 78 %, bandes à 70° en CSS, pastilles de 44 px, icônes au trait orange, cartes à 16/24 px, lueur bleu vif sur les foncés, un mot orange par titre.
+- Icône du logo seulement dans le menu et juste à gauche du mot AffluxLabs.
+- Foncés assemblés par deux, clairs à la suite ; héros foncés sur Google Ads et Diagnostic.
+- Une seule suite d'étapes par page (piste « Étape 1 à 4 ») ; ailleurs listes à filets, bande de garanties, manifeste, carte offre, carte verre, grand énoncé, mur de marques. Grosse case sous le héros de Google Ads retirée.
+- Contrôles : outils/charte.mjs (11 modes verts). Publié, ENLIGNE-OK, GATES.md : ALL MET (101).
+
+## 06/12/2026, nuit (suite) : suites de sections, bandes, dégradé orange
+- Case d'appel sans bandes (retirées du code de l'accueil, donc de toutes les pages).
+- Sections collées de même couleur regroupées en suites par site.js : un seul fond pour deux foncés collés (aucun trait, lueur bleu vif en haut de la suite, dégradé orange de la case d'appel en bas), une seule paire de bandes qui traverse toute la suite jusqu'au premier fond d'une autre couleur (héros de l'accueil compris, et derrière la case d'appel jusqu'au pied de page).
+- Dégradé orange sur chaque foncé, héros foncés compris ; pied de page inchangé, sans orange.
+- Plus de bande crème entre un héros et le foncé qui le suit ; le héros clair garde ces 50 px dans son propre fond (part de foncé toujours entre 46 et 60 %).
+- Une paire par écran : quand deux suites voisines ont des bandes, la première garde les siennes.
+- Nouveaux contrôles : charte.mjs suites et jointures (avec témoin CONTROLE_TEMOIN=1 qui prouve qu'ils échouent sur l'ancien rendu).

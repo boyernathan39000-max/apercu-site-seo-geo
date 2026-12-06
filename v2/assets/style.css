@@ -1510,3 +1510,29 @@ main > section.parcours-sec.fonce:not(#_) { padding-bottom: 70px !important; }
 main .m-question:not(#_) { color: var(--blanc); font-size: 14px; }
 .heros-fonce .fil:not(#_) { background: rgba(251, 249, 244, .08); box-shadow: inset 0 0 0 1px rgba(251, 249, 244, .18); color: var(--gris-bleu); }
 .heros-fonce .fil > span:not(.pastille-venir) { color: rgba(251, 249, 244, .4); }
+
+/* Suites de sections (06/12/2026, nuit) : des foncés collés ne font qu'un seul fond.
+   site.js donne à chaque section sa place dans la suite (--suite-y) et la hauteur de la suite (--suite-h) :
+   le dégradé est calculé sur toute la suite, la lueur bleu vif en haut, le dégradé orange de la case d'appel en bas. */
+main :is(.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce):not(#_):not(#_) {
+  background:
+    radial-gradient(60% 60% at 50% 0%, rgba(0, 38, 176, .5) 0%, rgba(0, 38, 176, 0) 100%) left 0 top calc(-1 * var(--suite-y, 0px)) / 100% 720px no-repeat,
+    radial-gradient(95% 100% at 100% 100%, rgba(255, 73, 32, .62) 0%, rgba(255, 73, 32, .22) 45%, rgba(255, 73, 32, 0) 100%) left 0 bottom calc(-1 * var(--suite-bas, 0px)) / 100% 620px no-repeat,
+    var(--nuit);
+}
+.haut-fonce > .heros-fonce:not(#_):not(#_) { background: none; }
+/* aucune séparation entre deux foncés collés */
+main > :is(.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce) + :is(.fonce, .realisations, .sombre-projets, .equipe-sombre)::before { content: none !important; }
+/* un foncé qui suit un héros clair commence juste sous le héros, sans bande crème */
+main > :is(.heros, .haut-accueil):not(.heros-fonce, .haut-fonce) + :is(.fonce, .realisations, .sombre-projets, .equipe-sombre):not(#_) { margin-top: 0 !important; }
+/* les bandes d'une suite : une paire qui traverse toute la suite (posée par site.js) */
+main > *:has(> div.bandes[data-suite]) { position: relative; overflow: clip; }
+main section:has(> div.bandes):not(#_) { overflow: clip; }
+main section:has(> div.bandes) > .col-collante:not(#_) { position: sticky; }
+@media (max-width: 760px) { main section:has(> div.bandes) > .col-collante:not(#_) { position: relative; } }
+div.bandes[data-suite] { inset: auto 0; }
+div.bandes[hidden] { display: none !important; }
+/* jamais de bandes dans la case d'appel */
+.carte-appel div.bandes { display: none !important; }
+/* le héros clair garde la place de l'ancienne bande crème dans son propre fond : le foncé arrive juste dessous */
+main > .heros.heros-page:not(.heros-fonce):has(+ :is(.fonce, .realisations, .sombre-projets, .equipe-sombre)):not(#_) { padding-bottom: 110px; }

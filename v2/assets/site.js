@@ -22,18 +22,49 @@ document.querySelectorAll('[data-mots]').forEach(bloc => {
 });
 document.querySelectorAll('[data-mots] [data-mots]').forEach(el => el.removeAttribute('data-mots'));
 
-// Bandes de la charte : jamais coupées. Une paire qui ne tient pas entière dans sa section est masquée.
-const bandesEntieres = () => document.querySelectorAll('div.bandes').forEach(b => {
-  const p = b.parentElement, i = b.querySelector('i');
-  if (!i) return;
-  b.style.visibility = '';
-  const L = i.offsetWidth, h = p.clientHeight, w = p.clientWidth;
-  const marge = b.classList.contains('gauche') ? 0.06 * w : 0.18 * w;
-  b.style.visibility = marge + 3.111 * L + 0.364 * h + 4 <= w ? '' : 'hidden';
-});
-bandesEntieres();
-addEventListener('resize', bandesEntieres);
-addEventListener('load', bandesEntieres);
+// Suites de sections : des sections collées de même fond (foncé ou clair) ne font qu'un seul fond.
+// Le dégradé des foncés est calculé sur toute la suite et une seule paire de bandes la traverse
+// de haut en bas, jusqu'au premier fond d'une autre couleur (la section d'appel est claire : la paire passe
+// derrière la case d'appel, qui n'a jamais de bandes à elle).
+const SOMBRE = '.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce';
+const suites = () => {
+  const runs = []; let cur = null;
+  for (const b of document.querySelectorAll('main > *')) {
+    if (!b.offsetHeight) continue;
+    const s = b.matches(SOMBRE);
+    if (cur && cur.s === s) cur.m.push(b); else runs.push(cur = { s, m: [b] });
+  }
+  // une seule paire par écran : la paire d'une suite trop proche de la précédente est masquée (la première est gardée)
+  let dernierBas = -Infinity;
+  runs.forEach((r, n) => {
+    const haut = r.m[0].getBoundingClientRect().top, bas = r.m[r.m.length - 1].getBoundingClientRect().bottom, h = bas - haut;
+    const modele = r.m.map(m => m.querySelector(':scope > div.bandes, :scope > .heros > div.bandes')).find(Boolean);
+    const garde = !!modele && haut - dernierBas >= innerHeight * .9;
+    if (garde) dernierBas = bas;
+    r.m.forEach(m => {
+      const y = m.getBoundingClientRect().top - haut;
+      m.style.setProperty('--suite-y', y + 'px'); m.style.setProperty('--suite-bas', bas - m.getBoundingClientRect().bottom + 'px');
+      m.querySelectorAll(':scope > div.bandes, :scope > .heros > div.bandes').forEach(x => { if (x !== modele && !x.dataset.suite) x.remove(); });
+      if (!modele) return;
+      let bd = m.querySelector(':scope > div.bandes[data-suite]');
+      if (!bd) { bd = modele.cloneNode(true); bd.dataset.suite = n; m.prepend(bd); }
+      Object.assign(bd.style, { top: -y + 'px', height: h + 'px', bottom: 'auto', visibility: '' });
+      bd.hidden = !garde;
+    });
+    if (modele && !modele.dataset.suite) modele.remove();
+  });
+  // Bandes posées dans un cadre plus petit (carte) : masquées si elles ne tiennent pas entières.
+  document.querySelectorAll('div.bandes:not([data-suite])').forEach(b => {
+    const p = b.parentElement, i = b.querySelector('i'); if (!i) return;
+    b.style.visibility = '';
+    const L = i.offsetWidth, h = p.clientHeight, w = p.clientWidth, marge = (b.classList.contains('gauche') ? .06 : .18) * w;
+    b.style.visibility = marge + 3.111 * L + .364 * h + 4 <= w ? '' : 'hidden';
+  });
+};
+suites();
+addEventListener('resize', suites);
+addEventListener('load', suites);
+if (window.ResizeObserver) { let t; const ro = new ResizeObserver(() => { clearTimeout(t); t = setTimeout(suites, 60); }); document.querySelectorAll('main > *').forEach(x => ro.observe(x)); }
 
 const vu = new IntersectionObserver(entrees => entrees.forEach(e => {
   if (!e.isIntersecting) return;
