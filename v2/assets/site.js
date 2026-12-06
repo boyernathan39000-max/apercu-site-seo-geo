@@ -28,28 +28,43 @@ document.querySelectorAll('[data-mots] [data-mots]').forEach(el => el.removeAttr
 // derrière la case d'appel, qui n'a jamais de bandes à elle).
 const SOMBRE = '.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce';
 const suites = () => {
+  const blocs = [...document.querySelectorAll('main > *')].filter(b => b.offsetHeight);
+  // un clair collé à un foncé commence (ou finit) au bord exact du foncé : la marge crème passe dans le clair
+  blocs.forEach(b => { ['margin-top', 'padding-top', 'margin-bottom', 'padding-bottom'].forEach(x => b.style.removeProperty(x)); delete b.dataset.absorbe; });
+  const met = (b, x, v) => b.style.setProperty(x, v + 'px', 'important');
+  blocs.forEach((b, i) => {
+    if (b.matches(SOMBRE)) return;
+    const av = blocs[i - 1], ap = blocs[i + 1], s = getComputedStyle(b);
+    if (av && av.matches(SOMBRE)) { const g = b.getBoundingClientRect().top - av.getBoundingClientRect().bottom; if (g > 0) { met(b, 'margin-top', -g); met(b, 'padding-top', parseFloat(s.paddingTop) + g); b.dataset.absorbe = g; } }
+    if (ap && ap.matches(SOMBRE)) { const g = ap.getBoundingClientRect().top - b.getBoundingClientRect().bottom; if (g > 0) { met(b, 'margin-bottom', -g); met(b, 'padding-bottom', parseFloat(s.paddingBottom) + g); } }
+  });
   const runs = []; let cur = null;
-  for (const b of document.querySelectorAll('main > *')) {
-    if (!b.offsetHeight) continue;
-    const s = b.matches(SOMBRE);
-    if (cur && cur.s === s) cur.m.push(b); else runs.push(cur = { s, m: [b] });
-  }
+  for (const b of blocs) { const s = b.matches(SOMBRE); if (cur && cur.s === s) cur.m.push(b); else runs.push(cur = { s, m: [b] }); }
   // une seule paire par écran : la paire d'une suite trop proche de la précédente est masquée (la première est gardée)
   let dernierBas = -Infinity;
   runs.forEach((r, n) => {
-    const haut = r.m[0].getBoundingClientRect().top, bas = r.m[r.m.length - 1].getBoundingClientRect().bottom, h = bas - haut;
+    const R = r.m.map(m => m.getBoundingClientRect());
+    const haut = R[0].top, gauche = Math.min(...R.map(x => x.left)), large = Math.max(...R.map(x => x.right)) - gauche;
+    // fin des bandes : un élément marqué data-fin-bandes (capture sous le héros de l'accueil) arrête la paire
+    const fin = r.m.map(m => m.querySelector('[data-fin-bandes]')).find(Boolean);
+    const bas = fin ? fin.getBoundingClientRect().top : R[R.length - 1].bottom, h = bas - haut;
     const modele = r.m.map(m => m.querySelector(':scope > div.bandes, :scope > .heros > div.bandes')).find(Boolean);
-    const garde = !!modele && haut - dernierBas >= innerHeight * .9;
+    const garde = !!modele;
     if (garde) dernierBas = bas;
-    r.m.forEach(m => {
-      const y = m.getBoundingClientRect().top - haut;
-      m.style.setProperty('--suite-y', y + 'px'); m.style.setProperty('--suite-bas', bas - m.getBoundingClientRect().bottom + 'px');
+    // longue suite : la paire traverse en diagonale, du quart droit en haut vers la gauche en bas
+    const droite = !r.s || r.m[0].matches('.heros, .haut-accueil') ? .18 * large : Math.max(.04 * large, Math.min(.18 * large, large * .5 - .364 * h));
+    r.m.forEach((m, k) => {
+      const y = R[k].top - haut;
+      m.style.setProperty('--suite-y', y + 'px'); m.style.setProperty('--suite-h', R[R.length - 1].bottom - haut + 'px');
+      m.style.setProperty('--suite-x', R[k].left - gauche + 'px'); m.style.setProperty('--suite-w', large + 'px');
+      m.style.setProperty('--suite-bas', R[R.length - 1].bottom - R[k].bottom + 'px');
       m.querySelectorAll(':scope > div.bandes, :scope > .heros > div.bandes').forEach(x => { if (x !== modele && !x.dataset.suite) x.remove(); });
       if (!modele) return;
       let bd = m.querySelector(':scope > div.bandes[data-suite]');
-      if (!bd) { bd = modele.cloneNode(true); bd.dataset.suite = n; m.prepend(bd); }
-      Object.assign(bd.style, { top: -y + 'px', height: h + 'px', bottom: 'auto', visibility: '' });
-      bd.hidden = !garde;
+      if (!bd) { bd = modele.cloneNode(true); bd.dataset.suite = n; bd.classList.remove('gauche'); m.prepend(bd); }
+      Object.assign(bd.style, { top: -y + 'px', height: h + 'px', left: gauche - R[k].left + 'px', width: large + 'px', right: 'auto', bottom: 'auto', visibility: '' });
+      bd.style.setProperty('--droite', droite + 'px');
+      bd.hidden = !garde || y >= h;
     });
     if (modele && !modele.dataset.suite) modele.remove();
   });
@@ -170,15 +185,17 @@ document.querySelectorAll('.bouton .lettres').forEach(l => {
   l.innerHTML = [...texte].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${c}</span>`).join('');
 });
 
-// Diagnostic : calendrier de démonstration (jours ouvrés après aujourd'hui, puis créneaux, puis coordonnées)
+// Diagnostic : planning de démonstration (un jour, puis ses heures par demi-heure, puis les coordonnées)
 document.querySelectorAll('[data-calendrier]').forEach(cal => {
   const grille = cal.querySelector('[data-grille]'), titre = cal.querySelector('[data-titre-mois]');
-  const jours = cal.querySelector('.cal-jours'), blocCreneaux = cal.querySelector('.cal-creneaux'), form = cal.querySelector('.cal-form');
-  const HEURES = ['9 h 00', '10 h 00', '11 h 00', '14 h 00', '15 h 00', '16 h 00'];
+  const corps = cal.querySelector('.plan-corps'), form = cal.querySelector('.cal-form'), boite = cal.querySelector('[data-creneaux]');
+  const HEURES = Array.from({ length: 20 }, (_, i) => `${String(9 + Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`);
   const auj = new Date(); auj.setHours(0, 0, 0, 0);
   const debut = new Date(auj.getFullYear(), auj.getMonth(), 1);
   let mois = new Date(debut), jour = null;
   const fmt = (d, o) => d.toLocaleDateString('fr-FR', o);
+  const pris = (d, i) => ((d.getDate() * 7 + d.getMonth() * 3 + i * 5) % 9) < 3; // démonstration : quelques heures déjà prises
+  const etape = n => cal.querySelectorAll('[data-etape]').forEach(e => e.classList.toggle('actif', +e.dataset.etape <= n));
   const dessine = () => {
     titre.textContent = fmt(mois, { month: 'long', year: 'numeric' });
     cal.querySelector('[data-mois="-1"]').disabled = mois <= debut;
@@ -186,23 +203,24 @@ document.querySelectorAll('[data-calendrier]').forEach(cal => {
     const n = new Date(mois.getFullYear(), mois.getMonth() + 1, 0).getDate();
     grille.innerHTML = '<span></span>'.repeat(vide) + Array.from({ length: n }, (_, i) => {
       const d = new Date(mois.getFullYear(), mois.getMonth(), i + 1), ouvre = d > auj && d.getDay() % 6 !== 0;
-      return `<button type="button" ${ouvre ? `class="dispo${jour && +d === +jour ? ' choisi' : ''}" data-jour="${+d}"` : 'disabled'}>${i + 1}</button>`;
+      return `<button type="button" ${ouvre ? `class="dispo${jour && +d === +jour ? ' choisi' : ''}" data-jour="${+d}" aria-label="${fmt(d, { weekday: 'long', day: 'numeric', month: 'long' })}"` : 'disabled'}>${i + 1}</button>`;
     }).join('');
   };
   cal.querySelectorAll('[data-mois]').forEach(b => b.addEventListener('click', () => { mois.setMonth(mois.getMonth() + +b.dataset.mois); dessine(); }));
   grille.addEventListener('click', e => {
     const b = e.target.closest('[data-jour]'); if (!b) return;
     jour = new Date(+b.dataset.jour); dessine();
-    cal.querySelector('[data-jour-choisi]').textContent = `Créneaux du ${fmt(jour, { weekday: 'long', day: 'numeric', month: 'long' })}`;
-    cal.querySelector('[data-creneaux]').innerHTML = HEURES.map(h => `<button type="button">${h}</button>`).join('');
-    blocCreneaux.hidden = false;
+    const t = cal.querySelector('[data-jour-choisi]'), j = fmt(jour, { weekday: 'long', day: 'numeric', month: 'long' });
+    t.textContent = j.charAt(0).toUpperCase() + j.slice(1); t.hidden = false;
+    cal.querySelector('[data-invite]').hidden = true; cal.querySelector('[data-legende]').hidden = false;
+    boite.innerHTML = HEURES.map((h, i) => pris(jour, i) ? `<button type="button" class="pris" disabled aria-label="${h}, pris">${h}</button>` : `<button type="button" class="libre">${h}</button>`).join('');
   });
-  cal.querySelector('[data-creneaux]').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
+  boite.addEventListener('click', e => {
+    const b = e.target.closest('button.libre'); if (!b) return;
     cal.querySelector('[data-resume]').textContent = `Diagnostic du ${fmt(jour, { weekday: 'long', day: 'numeric', month: 'long' })} à ${b.textContent}`;
-    jours.hidden = blocCreneaux.hidden = true; form.hidden = false;
+    corps.hidden = true; form.hidden = false; etape(2);
   });
-  form.querySelector('[data-retour]').addEventListener('click', () => { form.hidden = true; jours.hidden = blocCreneaux.hidden = false; });
+  form.querySelector('[data-retour]').addEventListener('click', () => { form.hidden = true; corps.hidden = false; etape(1); });
   form.addEventListener('submit', e => {
     e.preventDefault();
     const manque = [...form.querySelectorAll('[required]')].find(c => !c.checkValidity());

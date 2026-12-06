@@ -1,22 +1,11 @@
-# Plan : grande série de retouches du 06/12/2026
+# Plan : série 2 de retouches du 06/12/2026 (nuit)
 
-Demande de Nathan (une seule liste), traitée dans cet ordre :
+Demande de Nathan en une liste (46 points). Ordre de travail :
 
-1. Accueil : retirer la bande défilante du fond de « Nos résultats clients » ; même espacement partout (référence 100 px, mesuré entre la case « Nos résultats clients » et le contenu de « Dans les coulisses ») ; « Ce que nos clients diront de nous » devient la section vidéo de notre stratégie.
-2. Menu : « Services » se survole sans se cliquer, la page services.html disparaît ; « Google et IA » devient « SEO et GEO », « Publicité IA » devient « IA Ads ».
-3. Case d'appel commune (fin de page) : sans défilement en fond, logo complet, bulles d'avis (à venir, aucun avis inventé), boutons. Elle remplace le formulaire en bas des pages de service.
-4. Page Site internet : aucun tableau de bord ; sous le bandeau, 3 cases (Gîtes Cœur de Lot à gauche, Légaut au centre, 1Parquet à droite) ; fond du héros prolongé derrière le bandeau et les cases ; « Votre site vous fait perdre des clients » remonté ; avant/après de Légaut ; méthode de construction du site en 4 étapes ; plus de vidéo ni de « proposition écrite ».
-5. Animation de la colonne qui défile (ancienne « proposition écrite ») : reprise sur la page SEO et GEO, avec les tableaux de bord qui défilent.
-6. Pages SEO et GEO et Google Ads : refaites entièrement, centrées sur leur sujet.
-7. Page Méthode : refaite en feuille de route avec une frise dans le temps.
-8. À propos : section équipe en fond foncé avec cases blanches (Nathan, Tom, puis 2 cases à venir) à la place des chiffres 2, 1 et 4.
-9. Page Diagnostic : calendrier de choix du créneau en première section, méthode en dessous.
-
-Captures prises dans le Drive d'OBT en copie seulement (rien n'y est modifié) :
-- héros de Gîtes Cœur de Lot : OBT AGENCY/06-MARQUE OBT/05-Site OBT/SITE-HEBERGEMENTS-16:11:26/assets/img/realisation-coeur-de-lot.jpg (autorisation d'utilisation signée le 22/11/2026) ;
-- ancien et nouveau site de Légaut : même dossier, realisation-legaut-avant.jpg et realisation-legaut.jpg.
-
-Choix pris sans redemander (à signaler à Nathan) :
-- les deux cases d'équipe en plus ne portent aucun faux nom : « Prénom à venir » ;
-- les bulles d'avis de la case d'appel sont des emplacements « Client à venir », comme ailleurs sur le site ;
-- la page Diagnostic garde les coordonnées après le choix du créneau ; les questions de qualification d'Offbound sont retirées de cette page.
+1. Bandes : héros calés à droite comme sur Site internet (accueil compris, arrêtées au haut de la capture Search Console, rien sur « La méthode ») ; diagonale haut droite vers bas gauche sur les longues suites foncées ; plus d'espace au milieu des bandes ; bandes des clairs collées aux foncés voisins ; héros du Diagnostic avec bandes ; pied de page à bandes égales.
+2. Dégradé orange proportionnel à la suite (celui de la case d'appel), plus de lueur bleue.
+3. Boutons sur foncé : orange plein (action) ou blanc plein (autre), bouton du menu orange. Titre de chaque case d'appel sur 2 lignes. FAQ : titre plus grand sur 2 lignes, sous-titre, bulles d'avis à venir et petites têtes (aucun avis inventé), titre des FAQ foncées remonté.
+4. IA : ChatGPT, Claude, Mistral, Gemini, puis Perplexity en dernier (listes et logos seulement).
+5. Pages : SEO (bandes de « Comment Google et les IA… », bouton « Voir tous les résultats » en bas), Google Ads (budget plus rempli, bouton côté titre), IA Ads (logos remontés, section plus remplie, bouton sous le titre), Méthode (« Chaque mois » clair, « Pourquoi cet ordre » foncé), Résultats (2 cases par ligne en alternance SEO/site, « Derrière chaque résultat » foncé, plus de gris).
+6. À propos : héros sans fondateurs, équipe foncée par pôles avec grandes photos, histoire deux fois plus longue avec photos à venir, façon de travailler refaite. Diagnostic : planning par jour puis heure (repris du site d'OBT, planning seul), sections échangées, fondateurs retirés.
+7. Contrôles, captures relues, publication.

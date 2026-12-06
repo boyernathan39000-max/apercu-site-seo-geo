@@ -1324,8 +1324,8 @@ main h2 .leger:not(#_) { font-weight: 300; }
 /* Bandes de la charte : deux traits à 70°, largeurs égales, écart de 1,111 fois la largeur, la deuxième à 75 % */
 div.bandes { --L: 90px; position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 0; }
 div.bandes i { position: absolute; top: 0; bottom: 0; width: var(--L); background: rgba(202, 210, 240, .55); transform: skewX(-20deg); pointer-events: none; }
-div.bandes i:first-child { right: calc(var(--L) * 2.111 + 18%); transform-origin: 100% 0; }
-div.bandes i:last-child { right: 18%; opacity: .75; transform-origin: 100% 0; }
+div.bandes i:first-child { right: calc(var(--L) * 2.111 + var(--droite, 18%)); transform-origin: 100% 0; }
+div.bandes i:last-child { right: var(--droite, 18%); opacity: .75; transform-origin: 100% 0; }
 div.bandes.gauche i { transform-origin: 0 100%; }
 div.bandes.gauche i:first-child { right: auto; left: 6%; }
 div.bandes.gauche i:last-child { right: auto; left: calc(6% + var(--L) * 2.111); }
@@ -1515,10 +1515,8 @@ main .m-question:not(#_) { color: var(--blanc); font-size: 14px; }
    site.js donne à chaque section sa place dans la suite (--suite-y) et la hauteur de la suite (--suite-h) :
    le dégradé est calculé sur toute la suite, la lueur bleu vif en haut, le dégradé orange de la case d'appel en bas. */
 main :is(.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce):not(#_):not(#_) {
-  background:
-    radial-gradient(60% 60% at 50% 0%, rgba(0, 38, 176, .5) 0%, rgba(0, 38, 176, 0) 100%) left 0 top calc(-1 * var(--suite-y, 0px)) / 100% 720px no-repeat,
-    radial-gradient(95% 100% at 100% 100%, rgba(255, 73, 32, .62) 0%, rgba(255, 73, 32, .22) 45%, rgba(255, 73, 32, 0) 100%) left 0 bottom calc(-1 * var(--suite-bas, 0px)) / 100% 620px no-repeat,
-    var(--nuit);
+  /* série 2 : le dégradé de la case d'appel, étalé sur toute la suite (proportionnel), plus aucune lueur bleue */
+  background: linear-gradient(307deg, var(--orange) -52%, var(--nuit) 76%) left calc(-1 * var(--suite-x, 0px)) top calc(-1 * var(--suite-y, 0px)) / var(--suite-w, 100%) var(--suite-h, 100%) no-repeat, var(--nuit);
 }
 .haut-fonce > .heros-fonce:not(#_):not(#_) { background: none; }
 /* aucune séparation entre deux foncés collés */
@@ -1536,3 +1534,121 @@ div.bandes[hidden] { display: none !important; }
 .carte-appel div.bandes { display: none !important; }
 /* le héros clair garde la place de l'ancienne bande crème dans son propre fond : le foncé arrive juste dessous */
 main > .heros.heros-page:not(.heros-fonce):has(+ :is(.fonce, .realisations, .sombre-projets, .equipe-sombre)):not(#_) { padding-bottom: 110px; }
+
+/* Série 2 (06/12/2026, nuit) : boutons sur foncé orange plein ou blanc plein, bouton du menu orange */
+.bouton.orange:not(#_), header.menu > .bouton:not(#_),
+:is(.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce, .carte-appel) .bouton.noir:not(:is(.blanche, .carte-suivi, .carte-avis, .membre, .projet) *):not(#_) { background: var(--orange); color: var(--blanc); box-shadow: rgba(255, 73, 32, .32) 0 6px 18px -4px; }
+:is(.bouton.orange, header.menu > .bouton, :is(.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce, .carte-appel) .bouton.noir)::before { border-color: rgba(251, 249, 244, .55) !important; }
+:is(.fonce, .realisations, .sombre-projets, .equipe-sombre, .heros-fonce, .haut-fonce, .carte-appel) .bouton:not(.noir, .orange):not(#_) { background: var(--blanc); color: var(--nuit); }
+
+/* Case d'appel : titre sur 2 lignes */
+.contenu-appel:not(#_) { max-width: 980px; }
+.contenu-appel h2:not(#_) { font-size: 44px; max-width: none; }
+.contenu-appel h2 > span { white-space: nowrap; }
+@media (max-width: 760px) { .contenu-appel h2 > span { white-space: normal; } .contenu-appel h2:not(#_) { font-size: 28px; } }
+
+/* FAQ : titre plus grand sur 2 lignes, sous-titre, bulles d'avis à venir et petites têtes */
+main .faq:not(#_):not(#_) { align-items: start; }
+main > .faq.fonce:not(#_):not(#_) { padding-top: 60px !important; padding-bottom: 70px !important; }
+.faq h2:not(#_) { font-size: 52px; line-height: 1.04; max-width: 474px; letter-spacing: -.02em; }
+.faq .col-collante:not(#_) { gap: 16px; top: 110px; }
+.faq .col-collante .etiquette { margin: 0; }
+.faq .chapeau:not(#_) { font-size: 17px; max-width: 420px; }
+.faq-avis { position: relative; margin-top: 18px; display: grid; gap: 10px; max-width: 400px; }
+.faq-bulle { position: relative; width: 300px; padding: 12px 15px; border-radius: 16px 16px 16px 4px; background: var(--blanc); color: var(--nuit); box-shadow: rgba(0, 6, 51, .12) 0 8px 24px -6px, inset 0 0 0 1px rgba(0, 6, 51, .06); }
+.faq-bulle p { font-size: 14px; line-height: 1.35; margin: 0; }
+.faq-bulle small { display: block; margin-top: 6px; font-size: 12px; color: rgba(0, 6, 51, .5); }
+.faq-bulle.decale { margin-left: 70px; border-radius: 16px 16px 4px 16px; }
+.faq-tetes { display: flex; align-items: center; margin-top: 6px; }
+.faq-tetes .avatar:not(#_) { width: 38px; height: 38px; margin-left: -10px; border: 2px solid var(--blanc); }
+.faq-tetes .avatar:first-child { margin-left: 0; }
+.faq-tetes p { margin: 0 0 0 12px; display: grid; font-size: 14px; line-height: 1.3; }
+.faq-tetes small { font-size: 12px; opacity: .6; }
+.faq.fonce .faq-tetes .avatar:not(#_) { border-color: var(--nuit); }
+@media (max-width: 760px) { .faq h2:not(#_) { font-size: 36px; } .faq-bulle { width: auto; } .faq-bulle.decale { margin-left: 30px; } }
+main .faq > .col-collante:not(#_):not(#_) { position: sticky; z-index: 1; }
+@media (max-width: 760px) { main .faq > .col-collante:not(#_):not(#_) { position: relative; top: 0; } }
+/* bouton « Voir tous les résultats » en bas de la section des résultats */
+.bas-section { display: flex; justify-content: center; margin-top: 44px; }
+/* Colonne du titre plus remplie (Google Ads budget, IA Ads) : petits éléments et bouton sous le titre */
+.enonce-gauche { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.enonce-gauche .titre-enonce { margin: 0; }
+.enonce-gauche .boutons-g:not(#_) { margin-top: 6px; }
+.mini-budget { width: min(400px, 100%); padding: 18px 20px; border-radius: 16px; background: var(--blanc); color: var(--nuit); box-shadow: rgba(0, 6, 51, .1) 0 10px 30px -10px, inset 0 0 0 1px rgba(0, 6, 51, .06); }
+.mini-tete, .mini-pied { display: flex; justify-content: space-between; margin: 0; font-size: 14px; }
+.mini-tete span { font-weight: 600; }
+.mini-tete small { padding: 2px 8px; border-radius: 20px; background: var(--orange-pale); color: var(--orange); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.mini-pied { margin-top: 10px; font-size: 12px; color: rgba(0, 6, 51, .55); }
+.jauge { position: relative; height: 10px; margin-top: 14px; border-radius: 10px; background: rgba(0, 6, 51, .08); }
+.jauge span { position: absolute; inset: 0 auto 0 0; border-radius: 10px; background: linear-gradient(90deg, var(--orange), #ff8a5c); }
+.jauge::after { content: ""; position: absolute; right: 0; top: -5px; bottom: -5px; width: 2px; border-radius: 2px; background: var(--nuit); }
+.pastilles-g { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pastilles-g li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 10px; border-radius: 40px; background: var(--blanc); font-size: 14px; box-shadow: rgba(0, 6, 51, .08) 0 4px 14px; }
+.pastilles-g .ic { width: 18px; height: 18px; stroke: var(--orange); }
+.mini-frise { position: relative; display: grid; gap: 14px; margin: 0; padding: 0 0 0 22px; list-style: none; max-width: 420px; }
+.mini-frise::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--orange), rgba(255, 73, 32, .15)); }
+.mini-frise li { position: relative; display: grid; gap: 2px; font-size: 15px; color: var(--texte-doux); }
+.mini-frise li::before { content: ""; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 4px rgba(255, 73, 32, .2); }
+.mini-frise b { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--orange); }
+.enonce-gauche .logos-suivis { display: flex; flex-wrap: wrap; gap: 8px; }
+/* IA Ads : logos du titre remontés sur la ligne du titre */
+.titre-page .logos-ia:not(#_) { margin-bottom: 2px; }
+/* logo ChatGPT (noir) lisible sur fond foncé */
+:is(.fonce, .heros-fonce, .haut-fonce, .realisations, .sombre-projets, .equipe-sombre) .puce-marque svg[aria-label="ChatGPT"], :is(.fonce, .heros-fonce, .haut-fonce) .levier-logos svg[aria-label="ChatGPT"] { fill: var(--blanc); }
+/* Résultats : deux cases par rangée */
+.grille-projets.claire.deux-par-ligne:not(#_):not(#_) { grid-template-columns: repeat(2, minmax(0, 560px)); }
+@media (max-width: 760px) { .grille-projets.claire.deux-par-ligne:not(#_):not(#_) { grid-template-columns: 1fr; } }
+.principes.fonce:not(#_) { background-color: var(--nuit); }
+/* À propos (série 2) : pôles avec grandes photos, histoire avec photos à venir */
+.grille-equipe.grille-poles:not(#_) { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; width: min(1180px, 100%); }
+.grille-poles .membre { width: 360px; }
+.grille-poles .photo-membre:not(#_) { height: 340px; }
+.pole-nom { margin: 16px 6px 0 !important; font-size: 12px !important; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--orange) !important; }
+.grille-poles .membre h3:not(#_) { margin-top: 4px; }
+.histoire.fonce:not(#_) { align-items: start; }
+.histoire-photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 14px; align-self: center; }
+.photo-histoire { position: relative; border-radius: 16px; }
+.photo-histoire.h1 { grid-row: 1 / 3; }
+.photo-histoire .etiquette-case { position: absolute; left: 12px; bottom: 12px; }
+@media (max-width: 760px) { .grille-poles .membre { width: 100%; } .grille-poles .photo-membre:not(#_) { height: 300px; } .histoire-photos { grid-template-rows: 150px 150px; } }
+.facon-v2 .duo-texte { display: flex; flex-direction: column; gap: 14px; }
+.facon-v2 .rythme { margin-top: 14px; }
+.photo-histoire .etiquette-case:not(#_) { color: var(--nuit); }
+/* Diagnostic (série 2) : planning par jour puis par heure */
+.calendrier-cadre.planning:not(#_) { display: block; width: min(940px, 100%); padding: 30px 34px 26px; border-radius: 24px; }
+.plan-tete { display: grid; justify-items: center; gap: 12px; margin-bottom: 22px; text-align: center; }
+.plan-titre { margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -.03em; }
+.plan-infos { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 0; font-size: 14px; color: rgba(0, 6, 51, .7); }
+.plan-infos span { display: inline-flex; align-items: center; gap: 6px; }
+.plan-infos .ic { stroke: var(--orange); }
+.plan-etapes { display: flex; align-items: center; gap: 0; margin: 4px 0 0; padding: 0; list-style: none; }
+.plan-etapes li { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(0, 6, 51, .15); font-weight: 600; color: rgba(0, 6, 51, .5); background: var(--blanc); }
+.plan-etapes li + li { margin-left: 46px; position: relative; }
+.plan-etapes li + li::before { content: ""; position: absolute; right: 100%; width: 46px; height: 3px; margin-right: 2px; background: rgba(0, 6, 51, .1); }
+.plan-etapes li.actif { border-color: var(--orange); background: var(--orange); color: var(--blanc); box-shadow: 0 0 0 5px rgba(255, 73, 32, .18); }
+.planning .cal-choix:not(#_) { padding: 0; min-height: 0; }
+.plan-corps { display: grid; grid-template-columns: 360px 1fr; gap: 34px; align-items: start; }
+.planning .cal-jours { padding: 16px; border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(0, 6, 51, .08); }
+.planning .cal-semaine span { text-transform: uppercase; font-weight: 600; font-size: 11px; }
+.planning .cal-grille button:not(#_) { aspect-ratio: 1; border-radius: 10px; }
+.planning .cal-grille button.dispo:not(#_) { background: var(--orange-pale); color: var(--orange); }
+.planning .cal-grille button.choisi:not(#_) { background: var(--orange); color: var(--blanc); }
+.planning .cal-creneaux:not(#_) { margin: 0; padding: 4px 0 0; border: 0; }
+.cal-invite { margin: 18px 0 0; font-size: 16px; color: rgba(0, 6, 51, .65); }
+.planning .cal-titre { margin: 0 0 12px; font-size: 16px; }
+.planning .creneaux button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 10px; color: var(--nuit); border: 1px solid rgba(0, 6, 51, .1); background: var(--clair); }
+.planning .creneaux button.libre::before, .cal-legende .libre::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #22a55b; }
+.planning .creneaux button.libre:hover { border-color: var(--orange); background: var(--orange-pale); }
+.planning .creneaux button.pris { border-color: rgba(214, 48, 40, .7); background: rgba(214, 48, 40, .08); color: rgba(214, 48, 40, .85); text-decoration: line-through; cursor: not-allowed; }
+.cal-legende { display: flex; justify-content: flex-end; gap: 16px; margin: 14px 0 0; font-size: 14px; font-weight: 600; }
+.cal-legende span { display: inline-flex; align-items: center; gap: 6px; }
+.cal-legende .pris { color: rgba(214, 48, 40, .85); text-decoration: line-through; }
+.planning .cal-form { max-width: 520px; margin: 0 auto; }
+@media (max-width: 860px) { .plan-corps { grid-template-columns: 1fr; } .calendrier-cadre.planning:not(#_) { padding: 22px 16px; } }
+/* Règles de publication sur fond clair (Résultats) */
+.regles:not(.fonce) .carte-verre { background: #fff; box-shadow: 0 0 0 1px rgba(0, 6, 51, .08), 0 24px 48px rgba(0, 6, 51, .08); backdrop-filter: none; }
+/* Méthode : parcours resserré pour garder la page autour de moitié foncée */
+.parcours .pas:not(#_) { padding-block: 8px; }
+main > section.parcours-sec.fonce .tete-centree + .parcours:not(#_) { margin-top: 40px; }
+.parcours .pas:not(#_) { padding-block: 0; }
+main > section.education.fonce.lueur-cote:not(#_) { padding-top: 70px !important; padding-bottom: 70px !important; }

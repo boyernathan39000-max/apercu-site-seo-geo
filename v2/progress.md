@@ -24,3 +24,12 @@
 - Plus de bande crème entre un héros et le foncé qui le suit ; le héros clair garde ces 50 px dans son propre fond (part de foncé toujours entre 46 et 60 %).
 - Une paire par écran : quand deux suites voisines ont des bandes, la première garde les siennes.
 - Nouveaux contrôles : charte.mjs suites et jointures (avec témoin CONTROLE_TEMOIN=1 qui prouve qu'ils échouent sur l'ancien rendu).
+
+## 06/12/2026 (nuit) : série 2 de retouches (46 points)
+- Bandes : héros calés à droite (18 %), accueil arrêté au haut de la capture Search Console, rien sur « La méthode », diagonale sur la suite foncée « Nos résultats », bandes des clairs collées aux foncés, pied de page à bandes égales.
+- Dégradé orange proportionnel à chaque suite, plus de lueur bleue ; boutons orange ou blanc sur foncé, bouton du menu orange.
+- Cases d'appel sur 2 lignes ; FAQ agrandies avec sous-titre et bulles d'avis à venir (aucun avis inventé).
+- IA dans l'ordre ChatGPT, Claude, Mistral, Gemini, Perplexity ; Mistral ajouté partout, défilé compris.
+- Pages SEO, Google Ads, IA Ads, Méthode, Résultats, À propos et Diagnostic refaites selon la liste ; planning par jour puis heure sur le Diagnostic.
+- Contrôles mis à jour : règle « une paire de bandes par écran » retirée, arrêt voulu des bandes de l'accueil accepté, méthode et résultats dispensés de « deux foncés collés » (tons imposés par Nathan).
+- Reste connu : Résultats compte 5 cas SEO pour 3 cas site, la dernière ligne est donc SEO/SEO.
