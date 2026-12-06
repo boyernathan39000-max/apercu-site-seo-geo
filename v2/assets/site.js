@@ -2,10 +2,38 @@
 // maquettes qui s'inclinent au défilement, horloges, menu téléphone.
 
 // Mots : chaque mot apparaît 75 ms après le précédent, 300 ms après l'entrée à l'écran.
+// Les mots gardent leurs balises (mot clé en orange, partie légère) et leurs espaces d'origine.
 document.querySelectorAll('[data-mots]').forEach(bloc => {
-  const mots = bloc.textContent.trim().split(/\s+/);
-  bloc.innerHTML = mots.map((m, i) => `<span class="mot" style="transition-delay:${300 + i * 75}ms">${m}</span>`).join(' ');
+  if (bloc.parentElement.closest('[data-mots]')) return;
+  let i = 0;
+  const textes = [], w = document.createTreeWalker(bloc, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) textes.push(w.currentNode);
+  textes.forEach(t => {
+    const morceaux = t.nodeValue.split(/(\s+)/), f = document.createDocumentFragment();
+    morceaux.forEach(m => {
+      if (!m) return;
+      if (/^\s+$/.test(m)) { f.append(' '); return; }
+      const s = document.createElement('span');
+      s.className = 'mot'; s.style.transitionDelay = `${300 + i++ * 75}ms`; s.textContent = m;
+      f.append(s);
+    });
+    t.replaceWith(f);
+  });
 });
+document.querySelectorAll('[data-mots] [data-mots]').forEach(el => el.removeAttribute('data-mots'));
+
+// Bandes de la charte : jamais coupées. Une paire qui ne tient pas entière dans sa section est masquée.
+const bandesEntieres = () => document.querySelectorAll('div.bandes').forEach(b => {
+  const p = b.parentElement, i = b.querySelector('i');
+  if (!i) return;
+  b.style.visibility = '';
+  const L = i.offsetWidth, h = p.clientHeight, w = p.clientWidth;
+  const marge = b.classList.contains('gauche') ? 0.06 * w : 0.18 * w;
+  b.style.visibility = marge + 3.111 * L + 0.364 * h + 4 <= w ? '' : 'hidden';
+});
+bandesEntieres();
+addEventListener('resize', bandesEntieres);
+addEventListener('load', bandesEntieres);
 
 const vu = new IntersectionObserver(entrees => entrees.forEach(e => {
   if (!e.isIntersecting) return;

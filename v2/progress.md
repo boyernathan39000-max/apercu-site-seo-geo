@@ -7,3 +7,5 @@
 - Pied de page : nom remonté, barre du L visible.
 - Parcours client : parcours-client.md (10 frictions corrigées, 3 à décider).
 - Publié, ENLIGNE-OK, GATES.md : ALL MET (88).
+
+- 06/12/2026, soir : cases « Badge à venir » retirées de tous les héros (G89), publié, ENLIGNE-OK.
